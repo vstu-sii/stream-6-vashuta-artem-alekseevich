@@ -58,16 +58,21 @@ docker compose -f compose.dev.yml down
 
 ## Production URL
 
-После успешного деплоя заменить значения ниже на реальные:
+Приложение успешно развёрнуто на Render 04.12.2026.:
 
 ```text
-https://YOUR-SERVICE.onrender.com
+https://designer-client-edits-ai.onrender.com
 ```
 
 Health check:
 
 ```text
-https://YOUR-SERVICE.onrender.com/health
+https://designer-client-edits-ai.onrender.com/health
+```
+Swagger UI:
+
+```text
+https://designer-client-edits-ai.onrender.com/docs
 ```
 
 ## Проверка после деплоя
@@ -81,7 +86,7 @@ https://YOUR-SERVICE.onrender.com/health
 Пример:
 
 ```bash
-curl https://YOUR-SERVICE.onrender.com/health
+curl https://designer-client-edits-ai.onrender.com/health
 ```
 
 Ожидаемый ответ:
