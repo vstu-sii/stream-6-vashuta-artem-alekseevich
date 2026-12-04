@@ -288,19 +288,15 @@ Workflow расположен в:
 
 ## Production
 
-Production URL:
+Приложение развёрнуто на Render.
 
-```text
-TODO — вставить ссылку Render после деплоя
-```
+- Production URL: https://designer-client-edits-ai.onrender.com
+- Health check: https://designer-client-edits-ai.onrender.com/health
+- Swagger UI: https://designer-client-edits-ai.onrender.com/docs
 
-Health check:
+Дата первого успешного развёртывания: 04.12.2026.
 
-```text
-TODO — вставить ссылку Render + /health
-```
-
-После деплоя необходимо заменить оба `TODO` на реальные публичные ссылки.
+Используется бесплатный тариф Render Free.
 
 ## Документация
 
