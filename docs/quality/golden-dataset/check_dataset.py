@@ -8,6 +8,7 @@ from pathlib import Path
 STATES = {"active", "changed", "cancelled", "needs_clarification"}
 KINDS = {"edit", "requirement"}
 DATA = Path(__file__).with_name("examples.jsonl")
+UC_IDS = {"UC-02", "UC-03", "UC-04"}
 
 
 def check(path=DATA, final=False):
@@ -28,7 +29,17 @@ def check(path=DATA, final=False):
         require(name not in ids, "duplicate case ID")
         ids.add(name)
         require(case.get("split") in {"dev", "test"}, "invalid split")
-        require(bool(case.get("scenario_refs")), "missing draft scenario")
+        scenarios = case.get("scenario_refs", [])
+        require(bool(scenarios), "missing draft scenario")
+        refs = case.get("uc_refs", [])
+        expected_refs = {"UC-02"}
+        if len(case["expected_versions"]) > 1:
+            expected_refs.add("UC-03")
+        if set(scenarios) & {"S4", "S5"}:
+            expected_refs.add("UC-04")
+        require(len(refs) == len(set(refs)) and set(refs) <= UC_IDS, "invalid UC references")
+        require(set(refs) == expected_refs, "UC references do not match case coverage")
+        require(case.get("review_status") in {"pending", "approved"}, "invalid review status")
         require(case.get("source_type") in {"reconstructed", "synthetic", "real_anonymized"}, "invalid origin")
         if not case.get("uc_refs") or case.get("review_status") != "approved":
             pending.append(name)
@@ -57,6 +68,7 @@ def check(path=DATA, final=False):
             for q in questions:
                 require(q["kind"] in {"missing_info", "ambiguity"} and isinstance(q["critical"], bool), "invalid clarification")
                 require(set(q["item_keys"]) <= current.keys() and bool(q["question"].strip()), "invalid clarification link/text")
+                require(bool(q.get("source")) and set(q["source"]) <= allowed, "missing or future clarification source")
             for i in items:
                 if i["state"] == "needs_clarification":
                     require(any(i["key"] in q["item_keys"] for q in questions), "ambiguous item without question")
@@ -80,9 +92,12 @@ def check(path=DATA, final=False):
     if not 30 <= count <= 50:
         errors.append("Dataset must contain 30–50 cases")
     if multi < 15:
-        errors.append("At least 15 multi-batch cases required")
+        errors.append("Team criterion: at least 15 multi-batch cases required")
     if edge * 3 < count:
-        errors.append("At least one third of cases must be edge cases")
+        errors.append("Team criterion: at least one third of cases must be edge cases")
+    uc_counts = Counter(ref for c in cases for ref in c.get("uc_refs", []))
+    if set(uc_counts) != UC_IDS:
+        errors.append("Missing coverage of UC-02, UC-03 or UC-04")
     if final and pending:
         errors.append("Unreviewed references or missing UC links")
     return {
@@ -92,6 +107,8 @@ def check(path=DATA, final=False):
         "edge_cases": edge,
         "case_types": dict(Counter(c["case_type"] for c in cases)),
         "splits": dict(Counter(c["split"] for c in cases)),
+        "uc_coverage": dict(sorted(uc_counts.items())),
+        "missing_uc": [c["id"] for c in cases if not c.get("uc_refs")],
         "pending_review_or_uc": pending,
         "errors": errors,
         "valid": not errors,
