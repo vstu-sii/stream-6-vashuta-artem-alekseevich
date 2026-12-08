@@ -25,4 +25,27 @@ project ||--o{ message
 project ||--o{ edit
 edit ||--o{ revision
 message ||--o{ revision
+entity project_member {
+ * project_id : INTEGER <<PK,FK>>
+ * user_id : TEXT <<PK>>
+ role : TEXT
+}
+entity proposal {
+ * id : INTEGER <<PK>>
+ project_id : INTEGER <<FK>>
+ edit_id : INTEGER <<FK>>
+ message_id : INTEGER <<FK>>
+ base_version : INTEGER
+ status : TEXT
+ description : TEXT
+}
+entity approval {
+ * proposal_id : INTEGER <<PK,FK>>
+ designer_id : TEXT
+}
+project ||--o{ project_member
+edit ||--o{ proposal
+message ||--o{ proposal
+proposal ||--o| approval
+project_member .. approval : проверка роли триггером
 @enduml

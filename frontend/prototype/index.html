@@ -10,10 +10,17 @@ header{background:#193e35;color:white;padding:18px max(6vw,24px);font-weight:650
 <label>Или загрузите текстовую выгрузку <input id="file" type="file" accept=".txt,text/plain"></label></section>
 <p><button id="preview">Посмотреть введённый текст</button></p><p id="notice" role="status"></p><pre id="raw" style="white-space:pre-wrap"></pre><a href="#example">Открыть пример списка правок →</a></article>
 <article id="result" hidden><a href="#">← К переписке</a><h1>Правки обложки</h1><p>Демонстрационный пример · 1 актуальная правка</p>
-<section><small>Изменено · сообщение 3</small><h2>Поставить заголовок слева</h2><details open><summary>История правки</summary><blockquote>1. «Поставьте заголовок по центру».</blockquote><blockquote>3. «Заголовок всё-таки слева».</blockquote></details></section>
-<section><small>Отменено · сообщение 4</small><h2><s>Добавить рамку</s></h2><details><summary>История отмены</summary><blockquote>2. «Добавьте тонкую рамку».</blockquote><blockquote>4. «Рамку убираем».</blockquote></details></section></article></main>
+<section><small>Подтверждённый чек-лист</small><h2 id="accepted">Поставить заголовок по центру</h2><p id="version">Версия 1 · сообщение 1</p></section>
+<section><small>Предложение AI · сообщение 3</small><blockquote>«Заголовок всё-таки слева».</blockquote><button id="accept">Подтвердить изменение</button><p id="decision" role="status"></p></section>
+<details><summary>История отменённой рамки</summary><blockquote>2. «Добавьте тонкую рамку».</blockquote><blockquote>4. «Рамку убираем». Отмену подтвердил дизайнер.</blockquote></details></article></main>
 <script>
 const byId = id => document.getElementById(id);
+byId('accept').onclick = () => {
+  byId('accepted').textContent = 'Поставить заголовок слева';
+  byId('version').textContent = 'Версия 2 · раньше: заголовок по центру (версия 1)';
+  byId('accept').disabled = true;
+  byId('decision').textContent = 'Изменение принято дизайнером в демонстрационном примере.';
+};
 function render() {
   const example = location.hash === '#example';
   byId('input').hidden = example;
