@@ -13,7 +13,7 @@
 
 ## 2. Данные и происхождение
 
-Источник — [план golden dataset команды](https://raw.githubusercontent.com/vstu-sii/stream-6-vashuta-artem-alekseevich/main/docs/quality/golden-dataset-plan.md), снимок от 08.12.2026 в `work/team-snapshot-20261208/`. Это реконструированные переписки с эталонами, не реальные логи заказчиков. SHA-256 источника записан в [cases.json](../../data/experiments/lab1/cases.json); снимок имеет собственный [реестр контрольных сумм](../../work/team-snapshot-20261208/snapshot-manifest.json).
+Источник — [план golden dataset команды](https://raw.githubusercontent.com/vstu-sii/stream-6-vashuta-artem-alekseevich/main/docs/quality/golden-dataset-plan.md), локальная версия — [docs/quality/golden-dataset-plan.md](../quality/golden-dataset-plan.md). Это реконструированные переписки с эталонами, не реальные логи заказчиков. SHA-256 источника записан в [cases.json](../../data/experiments/lab1/cases.json); хеш локального документа совпадает с зафиксированным источником эксперимента.
 
 Выбранные тексты без изменения перенесены из документа Quality в отдельную экспериментальную копию. Эталоны вручную представлены в JSON: `key` — техническое имя для сопоставления, а не дополнительное требование клиента. Группировка требований сохранена по эталону; особенно в GD-011 состав информации на мешке остаётся одним пунктом. Числа метрик чувствительны к такому разбиению.
 

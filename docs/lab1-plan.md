@@ -112,9 +112,9 @@ Product и Quality влиты в main: [PR #3](https://github.com/vstu-sii/strea
 
 Прямой промпт со структурированным ответом служит исходным подходом для проб. Необходимость RAG или агента оценивается в ADR по полученным данным. Промпты настраиваем на отдельных учебных примерах, затем фиксируем перед сравнением на выбранных golden-кейсах. Кейсы, просмотренные во время разработки, явно отмечаем: их результат не является независимой итоговой проверкой.
 
-### Замеченные расхождения
+### Актуализация Product
 
-В начале `docs/insights.md` номера H1–H3 описаны иначе, чем в актуальном `docs/hypotheses.md`. Для AI-документов нужно ссылаться на актуальные формулировки гипотез и отметить расхождение команде. Самостоятельная правка документов Product в текущий объём не включена. [Интервью](https://github.com/vstu-sii/stream-6-vashuta-artem-alekseevich/blob/main/docs/insights.md), [гипотезы](https://github.com/vstu-sii/stream-6-vashuta-artem-alekseevich/blob/main/docs/hypotheses.md).
+В актуальном `main` формулировки H1–H3 в `docs/insights.md` согласованы с `docs/hypotheses.md`; прежнее замечание закрыто. [Интервью](https://github.com/vstu-sii/stream-6-vashuta-artem-alekseevich/blob/main/docs/insights.md), [гипотезы](https://github.com/vstu-sii/stream-6-vashuta-artem-alekseevich/blob/main/docs/hypotheses.md).
 
 ## Основание
 

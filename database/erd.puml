@@ -1,0 +1,68 @@
+@startuml
+hide circle
+entity project {
+ * id : INTEGER <<PK>>
+ title : TEXT
+}
+entity message {
+ * id : INTEGER <<PK>>
+ project_id : INTEGER <<FK>>
+ body : TEXT
+}
+entity edit {
+ * id : INTEGER <<PK>>
+ project_id : INTEGER <<FK>>
+}
+entity revision {
+ * edit_id : INTEGER <<PK,FK>>
+ * version : INTEGER <<PK>>
+ project_id : INTEGER
+ message_id : INTEGER <<FK>>
+ status : TEXT
+ description : TEXT
+}
+project ||--o{ message
+project ||--o{ edit
+edit ||--o{ revision
+message ||--o{ revision
+entity project_member {
+ * project_id : INTEGER <<PK,FK>>
+ * user_id : TEXT <<PK>>
+ role : TEXT
+}
+entity proposal {
+ * id : INTEGER <<PK>>
+ project_id : INTEGER <<FK>>
+ edit_id : INTEGER <<FK>>
+ message_id : INTEGER <<FK>>
+ base_version : INTEGER
+ status : TEXT
+ description : TEXT
+}
+entity approval {
+ * proposal_id : INTEGER <<PK,FK>>
+ designer_id : TEXT
+}
+project ||--o{ project_member
+edit ||--o{ proposal
+message ||--o{ proposal
+proposal ||--o| approval
+project_member .. approval : проверка роли триггером
+entity checklist_version {
+ * project_id : INTEGER <<PK,FK>>
+ * number : INTEGER <<PK>>
+ approved_by : TEXT
+ approved_at : TEXT (UTC)
+}
+entity checklist_change {
+ * project_id : INTEGER <<PK,FK>>
+ * number : INTEGER <<PK,FK>>
+ * edit_id : INTEGER <<PK,FK>>
+ proposal_id : INTEGER <<FK,unique>>
+ revision_version : INTEGER <<FK>>
+}
+project ||--o{ checklist_version
+checklist_version ||--|{ checklist_change
+approval |o--o| checklist_change
+revision ||--o| checklist_change : (edit_id, revision_version) references (edit_id, version)
+@enduml

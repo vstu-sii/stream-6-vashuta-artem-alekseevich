@@ -1,0 +1,53 @@
+services:
+  app:
+    build: .
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DB_PATH: /data/project.sqlite
+      AI_BASE_URL: http://ai:8080
+    command:
+      - sh
+      - -ec
+      - |
+        python /database/initialize.py
+        exec uvicorn app.main:app --host ${APP_HOST:-0.0.0.0} --port 8000 --reload
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      - ./app:/app/app
+      - ./database:/database:ro
+      - project-data:/data
+    networks: [frontend, backend]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  ui:
+    image: python:3.12-slim
+    command: python -m http.server 8080 --directory /prototype
+    ports: ["127.0.0.1:${UI_PORT:-8080}:8080"]
+    volumes: ["./frontend/prototype:/prototype:ro"]
+    networks: [frontend]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/index.html')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  ai:
+    image: python:3.12-slim
+    command: python -m http.server 8080 --directory /stub
+    volumes: ["./infra/ai-stub:/stub:ro"]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+networks:
+  frontend: {}
+  backend:
+    internal: true
+volumes:
+  project-data: {}
