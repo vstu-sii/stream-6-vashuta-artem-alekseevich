@@ -1,0 +1,16 @@
+{
+  "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+  "reviewed_at": "2026-12-08",
+  "review_method": "Explicit comparison with fixed reference; one-to-one matching; no model re-runs; source validation by code",
+  "response_sha256": "679650f47b5014cfcef464f4327d87c1a3384aa3a686998419f519854d338a46",
+  "matches": [
+    {
+      "pred_key": "banner_background_color",
+      "gold_key": "background"
+    }
+  ],
+  "clarification_matches": [],
+  "summary_supported": true,
+  "history_correct": true,
+  "notes": "Содержание/состояние правильные; kind=requirement вместо edit отмечается отдельно. Лишних вопросов нет."
+}

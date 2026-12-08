@@ -1,0 +1,20 @@
+{
+  "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+  "reviewed_at": "2026-12-08",
+  "review_method": "Explicit comparison with fixed reference; one-to-one matching; no model re-runs; source validation by code",
+  "response_sha256": "6472f60e5f5ed4c6562078542c741ad2b538558efe02235275674f0ecb482934",
+  "matches": [
+    {
+      "pred_key": "reviews_block_removal",
+      "gold_key": "reviews"
+    },
+    {
+      "pred_key": "first_screen_heading",
+      "gold_key": "headline"
+    }
+  ],
+  "clarification_matches": [],
+  "summary_supported": true,
+  "history_correct": true,
+  "notes": "Отмена корректна; лишнего активного reviews_keep нет. Action описывает и отмену, и сохранение блока, но state=cancelled и исходный объект позволяют однозначно сопоставить пункт."
+}

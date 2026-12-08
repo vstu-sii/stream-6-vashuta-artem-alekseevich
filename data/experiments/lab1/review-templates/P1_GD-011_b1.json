@@ -1,0 +1,9 @@
+{
+  "reviewer": null,
+  "reviewed_at": null,
+  "matches": [],
+  "clarification_matches": [],
+  "summary_supported": null,
+  "history_correct": null,
+  "notes": "Заполнить только после получения и прочтения реального ответа. matches: [{pred_key, gold_key}]; clarification_matches: [{pred_index, gold_index}]."
+}

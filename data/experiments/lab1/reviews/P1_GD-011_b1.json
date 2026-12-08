@@ -1,0 +1,25 @@
+{
+  "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+  "reviewed_at": "2026-12-08",
+  "review_method": "Explicit comparison with fixed reference; one-to-one matching; no model re-runs; source validation by code",
+  "response_sha256": "691523748928e86202ad754cde6850b9433a76ffa801b6a301ddb12a5a6b69f5",
+  "matches": [
+    {
+      "pred_key": "visual_style",
+      "gold_key": "style"
+    }
+  ],
+  "clarification_matches": [
+    {
+      "pred_index": 4,
+      "gold_index": 0
+    },
+    {
+      "pred_index": 5,
+      "gold_index": 3
+    }
+  ],
+  "summary_supported": true,
+  "history_correct": false,
+  "notes": "Тот же артефакт разбиения contents на logo/product_name/weight/composition; все четыре компонента присутствуют. Размеры выясняются в вопросе 4, стиль и примеры объединены в вопросе 5: при one-to-one он получает один зачёт за style. Вопрос о расположении информации отсутствует. Дополнительные требования bag_design/bag_format отсутствуют в эталоне."
+}

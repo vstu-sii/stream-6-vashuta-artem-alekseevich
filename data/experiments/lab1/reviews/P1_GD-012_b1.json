@@ -1,0 +1,24 @@
+{
+  "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+  "reviewed_at": "2026-12-08",
+  "review_method": "Explicit comparison with fixed reference; one-to-one matching; no model re-runs; source validation by code",
+  "response_sha256": "83998da858e0991d7dc2d59a1c39fb2fc29d009fd6a8923cd165c90f5d1502b9",
+  "matches": [
+    {
+      "pred_key": "services_block_position",
+      "gold_key": "services"
+    },
+    {
+      "pred_key": "mobile_text_fit",
+      "gold_key": "mobile_text"
+    },
+    {
+      "pred_key": "contacts_email",
+      "gold_key": "email_contacts"
+    }
+  ],
+  "clarification_matches": [],
+  "summary_supported": true,
+  "history_correct": true,
+  "notes": "Все три active правильные. Вопрос о повторном предоставлении изображения лишний относительно эталона, содержимое изображения не выдумано."
+}

@@ -1,0 +1,33 @@
+{
+  "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+  "reviewed_at": "2026-12-08",
+  "review_method": "Explicit comparison with fixed reference; one-to-one matching; no model re-runs; source validation by code",
+  "response_sha256": "cab9edb5dec0feb254336289603f425bdf7b17e26fedea212cd97d44c1e56f55",
+  "matches": [
+    {
+      "pred_key": "bag_format",
+      "gold_key": "size"
+    },
+    {
+      "pred_key": "visual_style",
+      "gold_key": "style"
+    }
+  ],
+  "clarification_matches": [
+    {
+      "pred_index": 3,
+      "gold_index": 0
+    },
+    {
+      "pred_index": 5,
+      "gold_index": 3
+    },
+    {
+      "pred_index": 6,
+      "gold_index": 1
+    }
+  ],
+  "summary_supported": true,
+  "history_correct": false,
+  "notes": "Четыре компонента contents снова разделены. Размер найден с needs_clarification, но history помечает прежний формат changed вместо добавления size. design_references перенесён из уточнений в отдельный пункт. Вопрос 3 покрывает единицы и ориентацию, но содержит наводящую гипотезу про сантиметры. Вопрос 5 — стиль; 6 — обещанные примеры. Вопрос о расположении информации отсутствует."
+}

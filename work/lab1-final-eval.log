@@ -1,0 +1,79 @@
+{
+  "summary": {
+    "expected_runs": 20,
+    "received": 20,
+    "statuses": {
+      "reviewed": 20
+    },
+    "metadata_complete": true,
+    "all_runs_evaluated": true,
+    "reviewers": {
+      "Codex: AI-assisted semantic review (not independent human adjudication)": 20
+    },
+    "prompts": {
+      "P0": {
+        "expected": 10,
+        "statuses": {
+          "reviewed": 10
+        },
+        "complete": true,
+        "metrics": {
+          "recall": 0.9230769230769231,
+          "precision": 0.6486486486486487,
+          "state_accuracy": 0.8333333333333334,
+          "clarification_recall": 0.6,
+          "clarification_precision": 0.23076923076923078,
+          "north_star": 0.7,
+          "summary_supported": 1.0,
+          "history_correct": 0.7,
+          "format_valid": 1.0,
+          "source_valid": 1.0
+        },
+        "counts": {
+          "tp": 24,
+          "pred": 37,
+          "gold": 26,
+          "state_correct": 20,
+          "clarification_tp": 6,
+          "clarification_pred": 26,
+          "clarification_gold": 10,
+          "north_star": 7,
+          "summary_supported": 10,
+          "history_correct": 7
+        }
+      },
+      "P1": {
+        "expected": 10,
+        "statuses": {
+          "reviewed": 10
+        },
+        "complete": true,
+        "metrics": {
+          "recall": 0.9230769230769231,
+          "precision": 0.6857142857142857,
+          "state_accuracy": 1.0,
+          "clarification_recall": 0.6,
+          "clarification_precision": 0.3333333333333333,
+          "north_star": 0.8,
+          "summary_supported": 1.0,
+          "history_correct": 0.8,
+          "format_valid": 1.0,
+          "source_valid": 1.0
+        },
+        "counts": {
+          "tp": 24,
+          "pred": 35,
+          "gold": 26,
+          "state_correct": 24,
+          "clarification_tp": 6,
+          "clarification_pred": 18,
+          "clarification_gold": 10,
+          "north_star": 8,
+          "summary_supported": 10,
+          "history_correct": 8
+        }
+      }
+    }
+  },
+  "report_path": "/home/power/stream-6-vashuta-artem-alekseevich/data/experiments/lab1/reports/evaluation.md"
+}

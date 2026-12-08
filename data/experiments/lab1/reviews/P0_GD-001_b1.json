@@ -1,0 +1,24 @@
+{
+  "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+  "reviewed_at": "2026-12-08",
+  "review_method": "Explicit comparison with fixed reference; one-to-one matching; no model re-runs; source validation by code",
+  "response_sha256": "a688782ba5b173ecb3ce4663bafac2a3c7d60ee2cb570b7215234d60a95d991d",
+  "matches": [
+    {
+      "pred_key": "logo_size",
+      "gold_key": "logo"
+    },
+    {
+      "pred_key": "header_phone",
+      "gold_key": "phone"
+    },
+    {
+      "pred_key": "request_button_color",
+      "gold_key": "button"
+    }
+  ],
+  "clarification_matches": [],
+  "summary_supported": true,
+  "history_correct": true,
+  "notes": "Все три правки извлечены. Для кнопки ошибочно needs_clarification вместо active; дополнительный HEX-вопрос отсутствует в эталоне. North Star оценивает состав, а не состояние."
+}

@@ -1,0 +1,40 @@
+{
+  "summary": "Заказчик запросил две правки: удалить блок с отзывами и сократить заголовок на первом экране. Обе правки актуальны, уточнения не требуются.",
+  "items": [
+    {
+      "key": "remove_reviews",
+      "kind": "edit",
+      "element": "Блок с отзывами",
+      "action": "Удалить блок с отзывами полностью.",
+      "state": "active",
+      "sources": [
+        {
+          "message_id": "m1",
+          "quote": "Уберите блок с отзывами, он лишний"
+        }
+      ]
+    },
+    {
+      "key": "shorten_hero_heading",
+      "kind": "edit",
+      "element": "Заголовок на первом экране",
+      "action": "Заменить текущий заголовок на «Ремонт под ключ».",
+      "state": "active",
+      "sources": [
+        {
+          "message_id": "m2",
+          "quote": "Заголовок на первом экране слишком длинный, сократите до \"Ремонт под ключ\""
+        }
+      ]
+    }
+  ],
+  "clarifications": [],
+  "changes": {
+    "added": [
+      "remove_reviews",
+      "shorten_hero_heading"
+    ],
+    "changed": [],
+    "cancelled": []
+  }
+}

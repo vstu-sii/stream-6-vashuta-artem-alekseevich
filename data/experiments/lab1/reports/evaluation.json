@@ -1,0 +1,910 @@
+{
+  "summary": {
+    "expected_runs": 20,
+    "received": 20,
+    "statuses": {
+      "reviewed": 20
+    },
+    "metadata_complete": true,
+    "all_runs_evaluated": true,
+    "reviewers": {
+      "Codex: AI-assisted semantic review (not independent human adjudication)": 20
+    },
+    "prompts": {
+      "P0": {
+        "expected": 10,
+        "statuses": {
+          "reviewed": 10
+        },
+        "complete": true,
+        "metrics": {
+          "recall": 0.9230769230769231,
+          "precision": 0.6486486486486487,
+          "state_accuracy": 0.8333333333333334,
+          "clarification_recall": 0.6,
+          "clarification_precision": 0.23076923076923078,
+          "north_star": 0.7,
+          "summary_supported": 1.0,
+          "history_correct": 0.7,
+          "format_valid": 1.0,
+          "source_valid": 1.0
+        },
+        "counts": {
+          "tp": 24,
+          "pred": 37,
+          "gold": 26,
+          "state_correct": 20,
+          "clarification_tp": 6,
+          "clarification_pred": 26,
+          "clarification_gold": 10,
+          "north_star": 7,
+          "summary_supported": 10,
+          "history_correct": 7
+        }
+      },
+      "P1": {
+        "expected": 10,
+        "statuses": {
+          "reviewed": 10
+        },
+        "complete": true,
+        "metrics": {
+          "recall": 0.9230769230769231,
+          "precision": 0.6857142857142857,
+          "state_accuracy": 1.0,
+          "clarification_recall": 0.6,
+          "clarification_precision": 0.3333333333333333,
+          "north_star": 0.8,
+          "summary_supported": 1.0,
+          "history_correct": 0.8,
+          "format_valid": 1.0,
+          "source_valid": 1.0
+        },
+        "counts": {
+          "tp": 24,
+          "pred": 35,
+          "gold": 26,
+          "state_correct": 24,
+          "clarification_tp": 6,
+          "clarification_pred": 18,
+          "clarification_gold": 10,
+          "north_star": 8,
+          "summary_supported": 10,
+          "history_correct": 8
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "run_id": "P0_GD-001_b1",
+      "prompt_id": "P0",
+      "case_id": "GD-001",
+      "after_batch": 1,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "a688782ba5b173ecb3ce4663bafac2a3c7d60ee2cb570b7215234d60a95d991d",
+      "source_checks": [
+        {
+          "key": "logo_size",
+          "valid": true
+        },
+        {
+          "key": "header_phone",
+          "valid": true
+        },
+        {
+          "key": "request_button_color",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 3,
+      "counts": {
+        "tp": 3,
+        "pred": 3,
+        "gold": 3,
+        "state_correct": 2,
+        "clarification_tp": 0,
+        "clarification_pred": 1,
+        "clarification_gold": 0,
+        "north_star": 1,
+        "summary_supported": 1,
+        "history_correct": 1
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "3e73ecdb986ed542bea123b8a5fb001c12de7deb9608a7cd3d5caff963f739cf"
+    },
+    {
+      "run_id": "P0_GD-003_b1",
+      "prompt_id": "P0",
+      "case_id": "GD-003",
+      "after_batch": 1,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "0a40803b215fe9563735812894aba5c38e16712a07c290155b3bf37d0fdeb5e0",
+      "source_checks": [
+        {
+          "key": "remove_reviews",
+          "valid": true
+        },
+        {
+          "key": "shorten_hero_heading",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 2,
+      "counts": {
+        "tp": 2,
+        "pred": 2,
+        "gold": 2,
+        "state_correct": 2,
+        "clarification_tp": 0,
+        "clarification_pred": 0,
+        "clarification_gold": 0,
+        "north_star": 1,
+        "summary_supported": 1,
+        "history_correct": 1
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "45fba1c15896dfac10d9a93d9fb2b4ea57ed489c1e18de88536dc24d80d81772"
+    },
+    {
+      "run_id": "P0_GD-003_b2",
+      "prompt_id": "P0",
+      "case_id": "GD-003",
+      "after_batch": 2,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "009e52a8a8c832fe9ccfe70fb490194769dcb1a308952833cc35a24acde127cb",
+      "source_checks": [
+        {
+          "key": "reviews_remove",
+          "valid": true
+        },
+        {
+          "key": "hero_title",
+          "valid": true
+        },
+        {
+          "key": "reviews_keep",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 3,
+      "counts": {
+        "tp": 2,
+        "pred": 3,
+        "gold": 2,
+        "state_correct": 2,
+        "clarification_tp": 0,
+        "clarification_pred": 0,
+        "clarification_gold": 0,
+        "north_star": 0,
+        "summary_supported": 1,
+        "history_correct": 0
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "86986e1ef27306c569be3c59dfd424f3104c7a2e32838ed6e225cc1ae523e3ed"
+    },
+    {
+      "run_id": "P0_GD-004_b1",
+      "prompt_id": "P0",
+      "case_id": "GD-004",
+      "after_batch": 1,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "f4e23c61cc277ce3370c20b6d7cb37bbdd1a7145532603ac8a5b0f28b3c8ff3e",
+      "source_checks": [
+        {
+          "key": "banner_background_color",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 1,
+      "counts": {
+        "tp": 1,
+        "pred": 1,
+        "gold": 1,
+        "state_correct": 1,
+        "clarification_tp": 0,
+        "clarification_pred": 1,
+        "clarification_gold": 0,
+        "north_star": 1,
+        "summary_supported": 1,
+        "history_correct": 1
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "52046262b1bb96755de98f9e975e2d4154520efc6052eb04036e402118b89341"
+    },
+    {
+      "run_id": "P0_GD-004_b2",
+      "prompt_id": "P0",
+      "case_id": "GD-004",
+      "after_batch": 2,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "4b14184244660fcaa3d3b5d866cdc800fac1de6419aae29000b5ae964f8f8a57",
+      "source_checks": [
+        {
+          "key": "banner_background",
+          "valid": true
+        },
+        {
+          "key": "price_font_weight",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 2,
+      "counts": {
+        "tp": 2,
+        "pred": 2,
+        "gold": 2,
+        "state_correct": 2,
+        "clarification_tp": 0,
+        "clarification_pred": 2,
+        "clarification_gold": 0,
+        "north_star": 1,
+        "summary_supported": 1,
+        "history_correct": 1
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "18e8bcf4101e474d943adc80e48850fb8f0ca6eb303faaea3327502851e49f49"
+    },
+    {
+      "run_id": "P0_GD-006_b1",
+      "prompt_id": "P0",
+      "case_id": "GD-006",
+      "after_batch": 1,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "852c8779e2ba88cec9e092f3246b7d241241af8382274bc8de9f7c14b3853610",
+      "source_checks": [
+        {
+          "key": "modern_style",
+          "valid": true
+        },
+        {
+          "key": "typography",
+          "valid": true
+        },
+        {
+          "key": "bottom_address",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 3,
+      "counts": {
+        "tp": 3,
+        "pred": 3,
+        "gold": 3,
+        "state_correct": 2,
+        "clarification_tp": 1,
+        "clarification_pred": 3,
+        "clarification_gold": 2,
+        "north_star": 1,
+        "summary_supported": 1,
+        "history_correct": 1
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "aeddc63ca16854d9f6d15afd10c78c4e42d70ee1c94e70c8b06b13f6d34fa09f"
+    },
+    {
+      "run_id": "P0_GD-011_b1",
+      "prompt_id": "P0",
+      "case_id": "GD-011",
+      "after_batch": 1,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "2995e60f54afdf3521c62763f7f43aa12d4d9965806d1794aed4333465f12143",
+      "source_checks": [
+        {
+          "key": "bag_design",
+          "valid": true
+        },
+        {
+          "key": "logo",
+          "valid": true
+        },
+        {
+          "key": "product_name",
+          "valid": true
+        },
+        {
+          "key": "weight",
+          "valid": true
+        },
+        {
+          "key": "composition",
+          "valid": true
+        },
+        {
+          "key": "bag_format",
+          "valid": true
+        },
+        {
+          "key": "visual_style",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 7,
+      "counts": {
+        "tp": 1,
+        "pred": 7,
+        "gold": 2,
+        "state_correct": 1,
+        "clarification_tp": 2,
+        "clarification_pred": 9,
+        "clarification_gold": 4,
+        "north_star": 0,
+        "summary_supported": 1,
+        "history_correct": 0
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "3416dbca3f6d082bcd402eddd0c61dc0bc25ae36885ee18c7030a2e2bc24566b"
+    },
+    {
+      "run_id": "P0_GD-011_b2",
+      "prompt_id": "P0",
+      "case_id": "GD-011",
+      "after_batch": 2,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "cab9edb5dec0feb254336289603f425bdf7b17e26fedea212cd97d44c1e56f55",
+      "source_checks": [
+        {
+          "key": "bag_design",
+          "valid": true
+        },
+        {
+          "key": "logo",
+          "valid": true
+        },
+        {
+          "key": "product_name",
+          "valid": true
+        },
+        {
+          "key": "weight",
+          "valid": true
+        },
+        {
+          "key": "composition",
+          "valid": true
+        },
+        {
+          "key": "bag_format",
+          "valid": true
+        },
+        {
+          "key": "visual_style",
+          "valid": true
+        },
+        {
+          "key": "design_references",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 8,
+      "counts": {
+        "tp": 2,
+        "pred": 8,
+        "gold": 3,
+        "state_correct": 2,
+        "clarification_tp": 3,
+        "clarification_pred": 7,
+        "clarification_gold": 4,
+        "north_star": 0,
+        "summary_supported": 1,
+        "history_correct": 0
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "fdaacdafe3fc2b6db274879674ae334463912120ef3c5f3f5fb9aa16414fdd82"
+    },
+    {
+      "run_id": "P0_GD-012_b1",
+      "prompt_id": "P0",
+      "case_id": "GD-012",
+      "after_batch": 1,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "ad89936f1329fdfaa2d5b92559cb69417d52aac314f106554cf9cc1dc0a13f8d",
+      "source_checks": [
+        {
+          "key": "services_block_position",
+          "valid": true
+        },
+        {
+          "key": "mobile_text_overflow",
+          "valid": true
+        },
+        {
+          "key": "contacts_email",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 3,
+      "counts": {
+        "tp": 3,
+        "pred": 3,
+        "gold": 3,
+        "state_correct": 2,
+        "clarification_tp": 0,
+        "clarification_pred": 1,
+        "clarification_gold": 0,
+        "north_star": 1,
+        "summary_supported": 1,
+        "history_correct": 1
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "6598c917e15a6b58611528f0f8e259ee854e10bd7c0c5e6db8b90a6c358f2f95"
+    },
+    {
+      "run_id": "P0_GD-012_b2",
+      "prompt_id": "P0",
+      "case_id": "GD-012",
+      "after_batch": 2,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "fa6b07571b7b73a357a3cb1816bcb2519c74f2e6e000dd733994d774cf12f98d",
+      "source_checks": [
+        {
+          "key": "services_block_position",
+          "valid": true
+        },
+        {
+          "key": "mobile_text_overflow",
+          "valid": true
+        },
+        {
+          "key": "contacts_email",
+          "valid": true
+        },
+        {
+          "key": "mobile_heading_length",
+          "valid": true
+        },
+        {
+          "key": "footer_email",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 5,
+      "counts": {
+        "tp": 5,
+        "pred": 5,
+        "gold": 5,
+        "state_correct": 4,
+        "clarification_tp": 0,
+        "clarification_pred": 2,
+        "clarification_gold": 0,
+        "north_star": 1,
+        "summary_supported": 1,
+        "history_correct": 1
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "b0151989b80842e70bb39d1dd7c5561e78e18c865c52f65b52e2f02bd59881de"
+    },
+    {
+      "run_id": "P1_GD-001_b1",
+      "prompt_id": "P1",
+      "case_id": "GD-001",
+      "after_batch": 1,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "c59a09c3af8627b0c9c6d0e863e0d189d96198cfe4bad63e2df1e6d9037dc353",
+      "source_checks": [
+        {
+          "key": "logo_size",
+          "valid": true
+        },
+        {
+          "key": "header_phone",
+          "valid": true
+        },
+        {
+          "key": "application_button_color",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 3,
+      "counts": {
+        "tp": 3,
+        "pred": 3,
+        "gold": 3,
+        "state_correct": 3,
+        "clarification_tp": 0,
+        "clarification_pred": 1,
+        "clarification_gold": 0,
+        "north_star": 1,
+        "summary_supported": 1,
+        "history_correct": 1
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "c8f5f7a1fa20f1d586c1c963597bf98d9ef53a9e5ebe258258cd70ca56de1c03"
+    },
+    {
+      "run_id": "P1_GD-003_b1",
+      "prompt_id": "P1",
+      "case_id": "GD-003",
+      "after_batch": 1,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "64f51995826181cbb97de3ac072fb620bc0b7cf4c94963f7754aaf7c34f41eb1",
+      "source_checks": [
+        {
+          "key": "reviews_block_remove",
+          "valid": true
+        },
+        {
+          "key": "first_screen_heading",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 2,
+      "counts": {
+        "tp": 2,
+        "pred": 2,
+        "gold": 2,
+        "state_correct": 2,
+        "clarification_tp": 0,
+        "clarification_pred": 0,
+        "clarification_gold": 0,
+        "north_star": 1,
+        "summary_supported": 1,
+        "history_correct": 1
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "6df66c342617483752c57b0b9612b03aa3b9b3d5f8e127ddd9741d3f8af38de6"
+    },
+    {
+      "run_id": "P1_GD-003_b2",
+      "prompt_id": "P1",
+      "case_id": "GD-003",
+      "after_batch": 2,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "6472f60e5f5ed4c6562078542c741ad2b538558efe02235275674f0ecb482934",
+      "source_checks": [
+        {
+          "key": "reviews_block_removal",
+          "valid": true
+        },
+        {
+          "key": "first_screen_heading",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 2,
+      "counts": {
+        "tp": 2,
+        "pred": 2,
+        "gold": 2,
+        "state_correct": 2,
+        "clarification_tp": 0,
+        "clarification_pred": 0,
+        "clarification_gold": 0,
+        "north_star": 1,
+        "summary_supported": 1,
+        "history_correct": 1
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "b31672c9ed359a5e5eb84f69a25e2565fa855ba7fab5094d1c38573b700d63b5"
+    },
+    {
+      "run_id": "P1_GD-004_b1",
+      "prompt_id": "P1",
+      "case_id": "GD-004",
+      "after_batch": 1,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "679650f47b5014cfcef464f4327d87c1a3384aa3a686998419f519854d338a46",
+      "source_checks": [
+        {
+          "key": "banner_background_color",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 1,
+      "counts": {
+        "tp": 1,
+        "pred": 1,
+        "gold": 1,
+        "state_correct": 1,
+        "clarification_tp": 0,
+        "clarification_pred": 0,
+        "clarification_gold": 0,
+        "north_star": 1,
+        "summary_supported": 1,
+        "history_correct": 1
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "0a3ecd285ef1667c86a11d4d53144fdb64ae02964e01e3d6b400bf07ae471e52"
+    },
+    {
+      "run_id": "P1_GD-004_b2",
+      "prompt_id": "P1",
+      "case_id": "GD-004",
+      "after_batch": 2,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "9114d1be18e7da7a0bcd02b22a13ee871754bea6d36859ba5960762b3f350972",
+      "source_checks": [
+        {
+          "key": "banner_background_color",
+          "valid": true
+        },
+        {
+          "key": "price_font_weight",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 2,
+      "counts": {
+        "tp": 2,
+        "pred": 2,
+        "gold": 2,
+        "state_correct": 2,
+        "clarification_tp": 0,
+        "clarification_pred": 1,
+        "clarification_gold": 0,
+        "north_star": 1,
+        "summary_supported": 1,
+        "history_correct": 1
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "1838ece337f5fc897f902901e17edadbf0d5330a62fc8b81b6e7e9166984ae95"
+    },
+    {
+      "run_id": "P1_GD-006_b1",
+      "prompt_id": "P1",
+      "case_id": "GD-006",
+      "after_batch": 1,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "47f3032c13485f5ef8837d36906dced5661b2ca549abe4189e735d05b829e736",
+      "source_checks": [
+        {
+          "key": "visual_style",
+          "valid": true
+        },
+        {
+          "key": "typography",
+          "valid": true
+        },
+        {
+          "key": "footer_address",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 3,
+      "counts": {
+        "tp": 3,
+        "pred": 3,
+        "gold": 3,
+        "state_correct": 3,
+        "clarification_tp": 2,
+        "clarification_pred": 2,
+        "clarification_gold": 2,
+        "north_star": 1,
+        "summary_supported": 1,
+        "history_correct": 1
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "695214b184578fa85914757286676aeef6fbbb2b1d86e588b0eccdf0d9b165a0"
+    },
+    {
+      "run_id": "P1_GD-011_b1",
+      "prompt_id": "P1",
+      "case_id": "GD-011",
+      "after_batch": 1,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "691523748928e86202ad754cde6850b9433a76ffa801b6a301ddb12a5a6b69f5",
+      "source_checks": [
+        {
+          "key": "bag_design",
+          "valid": true
+        },
+        {
+          "key": "logo",
+          "valid": true
+        },
+        {
+          "key": "product_name",
+          "valid": true
+        },
+        {
+          "key": "weight",
+          "valid": true
+        },
+        {
+          "key": "composition",
+          "valid": true
+        },
+        {
+          "key": "bag_format",
+          "valid": true
+        },
+        {
+          "key": "visual_style",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 7,
+      "counts": {
+        "tp": 1,
+        "pred": 7,
+        "gold": 2,
+        "state_correct": 1,
+        "clarification_tp": 2,
+        "clarification_pred": 6,
+        "clarification_gold": 4,
+        "north_star": 0,
+        "summary_supported": 1,
+        "history_correct": 0
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "7fd1d5023cbedfdeab4cebc4b6f26bc9c57b4a2f335627f10dfbb8f4549688b2"
+    },
+    {
+      "run_id": "P1_GD-011_b2",
+      "prompt_id": "P1",
+      "case_id": "GD-011",
+      "after_batch": 2,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "6d7e5890086e09e66be7dd3e99e86b84a3301453a1ba0dadc1954f5debfd442b",
+      "source_checks": [
+        {
+          "key": "bag_design",
+          "valid": true
+        },
+        {
+          "key": "logo",
+          "valid": true
+        },
+        {
+          "key": "product_name",
+          "valid": true
+        },
+        {
+          "key": "weight",
+          "valid": true
+        },
+        {
+          "key": "composition",
+          "valid": true
+        },
+        {
+          "key": "bag_dimensions",
+          "valid": true
+        },
+        {
+          "key": "visual_style",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 7,
+      "counts": {
+        "tp": 2,
+        "pred": 7,
+        "gold": 3,
+        "state_correct": 2,
+        "clarification_tp": 2,
+        "clarification_pred": 5,
+        "clarification_gold": 4,
+        "north_star": 0,
+        "summary_supported": 1,
+        "history_correct": 0
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "69d7d02a2d4cd6a712c5744de07fce9340c0bd08797ddaf4f709215b757c9fac"
+    },
+    {
+      "run_id": "P1_GD-012_b1",
+      "prompt_id": "P1",
+      "case_id": "GD-012",
+      "after_batch": 1,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "83998da858e0991d7dc2d59a1c39fb2fc29d009fd6a8923cd165c90f5d1502b9",
+      "source_checks": [
+        {
+          "key": "services_block_position",
+          "valid": true
+        },
+        {
+          "key": "mobile_text_fit",
+          "valid": true
+        },
+        {
+          "key": "contacts_email",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 3,
+      "counts": {
+        "tp": 3,
+        "pred": 3,
+        "gold": 3,
+        "state_correct": 3,
+        "clarification_tp": 0,
+        "clarification_pred": 1,
+        "clarification_gold": 0,
+        "north_star": 1,
+        "summary_supported": 1,
+        "history_correct": 1
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "51406146798087f5939269775f10fa3bb7ae3f362693504937d5638665cde89b"
+    },
+    {
+      "run_id": "P1_GD-012_b2",
+      "prompt_id": "P1",
+      "case_id": "GD-012",
+      "after_batch": 2,
+      "status": "reviewed",
+      "format_valid": true,
+      "errors": [],
+      "response_sha256": "72d05fd830ddb952c97b026eb7af91dd703c80af7d4a58386d8491578059d6be",
+      "source_checks": [
+        {
+          "key": "services_block_position",
+          "valid": true
+        },
+        {
+          "key": "mobile_text_overflow",
+          "valid": true
+        },
+        {
+          "key": "contacts_email",
+          "valid": true
+        },
+        {
+          "key": "mobile_heading_lines",
+          "valid": true
+        },
+        {
+          "key": "footer_email",
+          "valid": true
+        }
+      ],
+      "source_valid_count": 5,
+      "counts": {
+        "tp": 5,
+        "pred": 5,
+        "gold": 5,
+        "state_correct": 5,
+        "clarification_tp": 0,
+        "clarification_pred": 2,
+        "clarification_gold": 0,
+        "north_star": 1,
+        "summary_supported": 1,
+        "history_correct": 1
+      },
+      "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+      "review_sha256": "22ea6224ac69dbf0c97369a68cc2f2afbdb1e9ca770a8ab78fe02508364a63e9"
+    }
+  ],
+  "dataset_version": "lab1-subset-v1",
+  "dataset_source_sha256": "515436fdef54d9cbf4a5457c6a3666c7d229d45972d5311e89be080979657996"
+}
