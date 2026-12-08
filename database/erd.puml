@@ -48,4 +48,19 @@ edit ||--o{ proposal
 message ||--o{ proposal
 proposal ||--o| approval
 project_member .. approval : проверка роли триггером
+entity checklist_version {
+ * project_id : INTEGER <<PK,FK>>
+ * number : INTEGER <<PK>>
+}
+entity checklist_change {
+ * project_id : INTEGER <<PK,FK>>
+ * number : INTEGER <<PK,FK>>
+ * edit_id : INTEGER <<PK,FK>>
+ proposal_id : INTEGER <<FK,unique>>
+ revision_version : INTEGER <<FK>>
+}
+project ||--o{ checklist_version
+checklist_version ||--|{ checklist_change
+approval |o--o| checklist_change
+revision ||--o| checklist_change
 @enduml

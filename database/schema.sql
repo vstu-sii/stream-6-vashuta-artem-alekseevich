@@ -61,4 +61,44 @@ BEGIN
         SELECT project_id, edit_id, base_version + 1, message_id, status, description
         FROM proposal WHERE id = NEW.proposal_id;
 END;
+
+CREATE TABLE IF NOT EXISTS checklist_version (
+    project_id INTEGER NOT NULL REFERENCES project(id),
+    number INTEGER NOT NULL CHECK (number >= 0),
+    PRIMARY KEY (project_id, number)
+);
+CREATE TABLE IF NOT EXISTS checklist_change (
+    project_id INTEGER NOT NULL,
+    number INTEGER NOT NULL,
+    proposal_id INTEGER UNIQUE REFERENCES approval(proposal_id) DEFERRABLE INITIALLY DEFERRED,
+    edit_id INTEGER NOT NULL,
+    revision_version INTEGER NOT NULL,
+    PRIMARY KEY (project_id, number, edit_id),
+    CHECK (number = 0 OR proposal_id IS NOT NULL),
+    FOREIGN KEY (project_id, number) REFERENCES checklist_version(project_id, number),
+    FOREIGN KEY (project_id, edit_id) REFERENCES edit(project_id, id),
+    FOREIGN KEY (edit_id, revision_version) REFERENCES revision(edit_id, version)
+        DEFERRABLE INITIALLY DEFERRED
+);
+-- Existing v2 projects enter the new history at their last accepted state.
+INSERT INTO checklist_version
+SELECT DISTINCT r.project_id, 0 FROM revision r
+WHERE NOT EXISTS (SELECT 1 FROM checklist_version v WHERE v.project_id=r.project_id);
+INSERT INTO checklist_change
+SELECT r.project_id, 0, a.proposal_id, r.edit_id, r.version
+FROM revision r
+LEFT JOIN proposal p ON p.edit_id=r.edit_id AND p.base_version+1=r.version
+    AND EXISTS (SELECT 1 FROM approval WHERE proposal_id=p.id)
+LEFT JOIN approval a ON a.proposal_id=p.id
+WHERE EXISTS (SELECT 1 FROM checklist_version v WHERE v.project_id=r.project_id AND number=0)
+  AND NOT EXISTS (SELECT 1 FROM checklist_change c WHERE c.project_id=r.project_id)
+  AND r.version=(SELECT MAX(version) FROM revision WHERE edit_id=r.edit_id);
+CREATE TRIGGER IF NOT EXISTS require_checklist_batch BEFORE INSERT ON approval
+BEGIN
+    SELECT CASE WHEN NOT EXISTS (
+        SELECT 1 FROM checklist_change c JOIN proposal p ON p.id=c.proposal_id
+        WHERE p.id=NEW.proposal_id AND c.project_id=p.project_id AND c.edit_id=p.edit_id
+          AND c.revision_version=p.base_version+1 AND c.number>0
+    ) THEN RAISE(ABORT, 'checklist batch required') END;
+END;
 COMMIT;
