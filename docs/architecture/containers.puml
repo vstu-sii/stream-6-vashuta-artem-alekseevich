@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+Person(designer, "Дизайнер")
+Person(client, "Заказчик")
+System_Boundary(edits, "Список правок") {
+  Container(ui, "Интерфейс", "HTML / JavaScript", "Импорт переписки и просмотр списка")
+  Container(app, "Сервис проекта", "FastAPI", "Ведёт историю правок и запрашивает разбор текста")
+  Container(ai, "Обработчик текста", "HTTP", "Граница AI-компонента")
+  ContainerDb(db, "История проекта", "SQLite", "Сообщения и версии правок")
+}
+Rel(designer, ui, "Загружает переписку")
+Rel(client, ui, "Сверяет изменения")
+Rel(ui, app, "Запрашивает данные проекта", "HTTP")
+Rel(app, ai, "Передаёт текст на разбор", "HTTP")
+Rel(app, db, "Читает и записывает версии", "SQL")
+@enduml

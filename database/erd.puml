@@ -1,0 +1,28 @@
+@startuml
+hide circle
+entity project {
+ * id : INTEGER <<PK>>
+ title : TEXT
+}
+entity message {
+ * id : INTEGER <<PK>>
+ project_id : INTEGER <<FK>>
+ body : TEXT
+}
+entity edit {
+ * id : INTEGER <<PK>>
+ project_id : INTEGER <<FK>>
+}
+entity revision {
+ * edit_id : INTEGER <<PK,FK>>
+ * version : INTEGER <<PK>>
+ project_id : INTEGER
+ message_id : INTEGER <<FK>>
+ status : TEXT
+ description : TEXT
+}
+project ||--o{ message
+project ||--o{ edit
+edit ||--o{ revision
+message ||--o{ revision
+@enduml
