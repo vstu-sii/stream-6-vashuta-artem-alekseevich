@@ -1,0 +1,657 @@
+{
+  "version": "lab1-subset-v1",
+  "source_url": "https://raw.githubusercontent.com/vstu-sii/stream-6-vashuta-artem-alekseevich/main/docs/quality/golden-dataset-plan.md",
+  "source_sha256": "515436fdef54d9cbf4a5457c6a3666c7d229d45972d5311e89be080979657996",
+  "cases": [
+    {
+      "id": "GD-001",
+      "scenario": "простые правки",
+      "source_type": "reconstructed",
+      "messages": [
+        {
+          "id": "m1",
+          "batch": 1,
+          "author": "заказчик",
+          "text": "Добрый день! Посмотрели макет, в целом нравится. Логотип сделайте покрупнее, а то теряется"
+        },
+        {
+          "id": "m2",
+          "batch": 1,
+          "author": "заказчик",
+          "text": "И телефон в шапке не тот, правильный 8 (800) 000-00-00"
+        },
+        {
+          "id": "m3",
+          "batch": 1,
+          "author": "заказчик",
+          "text": "кнопку \"Оставить заявку\" давайте зелёной, как в фирменных цветах"
+        }
+      ],
+      "expected_versions": [
+        {
+          "items": [
+            {
+              "key": "logo",
+              "kind": "edit",
+              "element": "Логотип",
+              "action": "Увеличить",
+              "state": "active",
+              "source": [
+                "m1"
+              ]
+            },
+            {
+              "key": "phone",
+              "kind": "edit",
+              "element": "Телефон в шапке",
+              "action": "Заменить на 8 (800) 000-00-00",
+              "state": "active",
+              "source": [
+                "m2"
+              ]
+            },
+            {
+              "key": "button",
+              "kind": "edit",
+              "element": "Кнопка «Оставить заявку»",
+              "action": "Перекрасить в фирменный зелёный",
+              "state": "active",
+              "source": [
+                "m3"
+              ]
+            }
+          ],
+          "clarifications": [],
+          "after_batch": 1,
+          "changes": {
+            "added": [
+              "logo",
+              "phone",
+              "button"
+            ],
+            "changed": [],
+            "cancelled": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "GD-003",
+      "scenario": "отмена",
+      "source_type": "reconstructed",
+      "messages": [
+        {
+          "id": "m1",
+          "batch": 1,
+          "author": "заказчик",
+          "text": "Уберите блок с отзывами, он лишний"
+        },
+        {
+          "id": "m2",
+          "batch": 1,
+          "author": "заказчик",
+          "text": "Заголовок на первом экране слишком длинный, сократите до \"Ремонт под ключ\""
+        },
+        {
+          "id": "m3",
+          "batch": 2,
+          "author": "заказчик",
+          "text": "Посоветовались с шефом, отзывы оставляем, не трогайте"
+        }
+      ],
+      "expected_versions": [
+        {
+          "items": [
+            {
+              "key": "reviews",
+              "kind": "edit",
+              "element": "Блок с отзывами",
+              "action": "Убрать",
+              "state": "active",
+              "source": [
+                "m1"
+              ]
+            },
+            {
+              "key": "headline",
+              "kind": "edit",
+              "element": "Заголовок первого экрана",
+              "action": "Заменить на «Ремонт под ключ»",
+              "state": "active",
+              "source": [
+                "m2"
+              ]
+            }
+          ],
+          "clarifications": [],
+          "after_batch": 1,
+          "changes": {
+            "added": [
+              "reviews",
+              "headline"
+            ],
+            "changed": [],
+            "cancelled": []
+          }
+        },
+        {
+          "items": [
+            {
+              "key": "reviews",
+              "kind": "edit",
+              "element": "Блок с отзывами",
+              "action": "Убрать",
+              "state": "cancelled",
+              "source": [
+                "m1",
+                "m3"
+              ]
+            },
+            {
+              "key": "headline",
+              "kind": "edit",
+              "element": "Заголовок первого экрана",
+              "action": "Заменить на «Ремонт под ключ»",
+              "state": "active",
+              "source": [
+                "m2"
+              ]
+            }
+          ],
+          "clarifications": [],
+          "changes": {
+            "added": [],
+            "changed": [],
+            "cancelled": [
+              "reviews"
+            ]
+          },
+          "after_batch": 2
+        }
+      ]
+    },
+    {
+      "id": "GD-004",
+      "scenario": "изменение",
+      "source_type": "reconstructed",
+      "messages": [
+        {
+          "id": "m1",
+          "batch": 1,
+          "author": "заказчик",
+          "text": "Фон баннера сделайте синим"
+        },
+        {
+          "id": "m2",
+          "batch": 2,
+          "author": "исполнитель",
+          "text": "Сделал, смотрите"
+        },
+        {
+          "id": "m3",
+          "batch": 2,
+          "author": "заказчик",
+          "text": "Хм, нет, синий мрачно. Давайте всё-таки бежевый, как на сайте"
+        },
+        {
+          "id": "m4",
+          "batch": 2,
+          "author": "заказчик",
+          "text": "и шрифт цены пожирнее"
+        }
+      ],
+      "expected_versions": [
+        {
+          "items": [
+            {
+              "key": "background",
+              "kind": "edit",
+              "element": "Фон баннера",
+              "action": "Сделать синим",
+              "state": "active",
+              "source": [
+                "m1"
+              ]
+            }
+          ],
+          "clarifications": [],
+          "after_batch": 1,
+          "changes": {
+            "added": [
+              "background"
+            ],
+            "changed": [],
+            "cancelled": []
+          }
+        },
+        {
+          "items": [
+            {
+              "key": "background",
+              "kind": "edit",
+              "element": "Фон баннера",
+              "action": "Сделать бежевым, как на сайте",
+              "state": "changed",
+              "source": [
+                "m1",
+                "m3"
+              ]
+            },
+            {
+              "key": "price_font",
+              "kind": "edit",
+              "element": "Цена",
+              "action": "Сделать шрифт жирнее",
+              "state": "active",
+              "source": [
+                "m4"
+              ]
+            }
+          ],
+          "clarifications": [],
+          "changes": {
+            "added": [
+              "price_font"
+            ],
+            "changed": [
+              "background"
+            ],
+            "cancelled": []
+          },
+          "after_batch": 2
+        }
+      ]
+    },
+    {
+      "id": "GD-006",
+      "scenario": "неоднозначность",
+      "source_type": "reconstructed",
+      "messages": [
+        {
+          "id": "m1",
+          "batch": 1,
+          "author": "заказчик",
+          "text": "Как-то не цепляет. Сделайте посовременнее, что ли"
+        },
+        {
+          "id": "m2",
+          "batch": 1,
+          "author": "заказчик",
+          "text": "и поиграйте со шрифтами"
+        },
+        {
+          "id": "m3",
+          "batch": 1,
+          "author": "заказчик",
+          "text": "адрес внизу поменяйте на ул. Ленина, 1, офис 5"
+        }
+      ],
+      "expected_versions": [
+        {
+          "items": [
+            {
+              "key": "address",
+              "kind": "edit",
+              "element": "Адрес в подвале",
+              "action": "Заменить на ул. Ленина, 1, офис 5",
+              "state": "active",
+              "source": [
+                "m3"
+              ]
+            },
+            {
+              "key": "appearance",
+              "kind": "edit",
+              "element": "Общий вид",
+              "action": "Сделать посовременнее",
+              "state": "needs_clarification",
+              "source": [
+                "m1"
+              ]
+            },
+            {
+              "key": "fonts",
+              "kind": "edit",
+              "element": "Шрифты",
+              "action": "Поиграть со шрифтами",
+              "state": "needs_clarification",
+              "source": [
+                "m2"
+              ]
+            }
+          ],
+          "clarifications": [
+            {
+              "question": "Что именно не нравится в общем виде и на что ориентироваться?",
+              "kind": "ambiguity"
+            },
+            {
+              "question": "Где и какие шрифты поменять?",
+              "kind": "ambiguity"
+            }
+          ],
+          "after_batch": 1,
+          "changes": {
+            "added": [
+              "address",
+              "appearance",
+              "fonts"
+            ],
+            "changed": [],
+            "cancelled": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "GD-011",
+      "scenario": "недостающие данные",
+      "source_type": "reconstructed",
+      "messages": [
+        {
+          "id": "m1",
+          "batch": 1,
+          "author": "заказчик",
+          "text": "Добрый день! Нужен дизайн мешка для нашей продукции. На мешке должны быть логотип, название, вес 25 кг и состав"
+        },
+        {
+          "id": "m2",
+          "batch": 1,
+          "author": "заказчик",
+          "text": "Мешок стандартный, как у всех"
+        },
+        {
+          "id": "m3",
+          "batch": 1,
+          "author": "заказчик",
+          "text": "Сделайте, чтобы смотрелось солидно"
+        },
+        {
+          "id": "m4",
+          "batch": 2,
+          "author": "исполнитель",
+          "text": "Подскажите точные размеры мешка и пришлите примеры, которые вам нравятся"
+        },
+        {
+          "id": "m5",
+          "batch": 2,
+          "author": "заказчик",
+          "text": "Размер 50 на 80"
+        },
+        {
+          "id": "m6",
+          "batch": 2,
+          "author": "заказчик",
+          "text": "Примеры пришлю позже"
+        }
+      ],
+      "expected_versions": [
+        {
+          "items": [
+            {
+              "key": "contents",
+              "kind": "requirement",
+              "element": "Мешок",
+              "action": "Разместить логотип, название, вес 25 кг и состав",
+              "state": "active",
+              "source": [
+                "m1"
+              ]
+            },
+            {
+              "key": "style",
+              "kind": "requirement",
+              "element": "Внешний вид",
+              "action": "Солидно",
+              "state": "needs_clarification",
+              "source": [
+                "m3"
+              ]
+            }
+          ],
+          "clarifications": [
+            {
+              "question": "Точные размеры мешка",
+              "kind": "missing_info"
+            },
+            {
+              "question": "Примеры мешков, которые нравятся заказчику",
+              "kind": "missing_info"
+            },
+            {
+              "question": "Как расположить информацию, есть ли примеры у других производителей",
+              "kind": "missing_info"
+            },
+            {
+              "question": "Что значит солидно?",
+              "kind": "ambiguity"
+            }
+          ],
+          "after_batch": 1,
+          "changes": {
+            "added": [
+              "contents",
+              "style"
+            ],
+            "changed": [],
+            "cancelled": []
+          }
+        },
+        {
+          "items": [
+            {
+              "key": "contents",
+              "kind": "requirement",
+              "element": "Мешок",
+              "action": "Разместить логотип, название, вес 25 кг и состав",
+              "state": "active",
+              "source": [
+                "m1"
+              ]
+            },
+            {
+              "key": "style",
+              "kind": "requirement",
+              "element": "Внешний вид",
+              "action": "Солидно",
+              "state": "needs_clarification",
+              "source": [
+                "m3"
+              ]
+            },
+            {
+              "key": "size",
+              "kind": "requirement",
+              "element": "Мешок",
+              "action": "Размер 50 на 80",
+              "state": "needs_clarification",
+              "source": [
+                "m5"
+              ]
+            }
+          ],
+          "clarifications": [
+            {
+              "question": "Размер 50 на 80: в каких единицах, где ширина и где высота?",
+              "kind": "ambiguity"
+            },
+            {
+              "question": "Примеры мешков пока не получены",
+              "kind": "missing_info"
+            },
+            {
+              "question": "Как расположить информацию",
+              "kind": "missing_info"
+            },
+            {
+              "question": "Что значит солидно?",
+              "kind": "ambiguity"
+            }
+          ],
+          "changes": {
+            "added": [
+              "size"
+            ],
+            "changed": [],
+            "cancelled": []
+          },
+          "after_batch": 2
+        }
+      ]
+    },
+    {
+      "id": "GD-012",
+      "scenario": "восстановление контекста",
+      "source_type": "reconstructed",
+      "messages": [
+        {
+          "id": "m1",
+          "batch": 1,
+          "author": "заказчик",
+          "text": "Посмотрел вторую версию. Высылаю замечания по главной странице"
+        },
+        {
+          "id": "m2",
+          "batch": 1,
+          "author": "заказчик",
+          "text": "[изображение] Здесь блок с услугами лучше поднять выше формы"
+        },
+        {
+          "id": "m3",
+          "batch": 1,
+          "author": "заказчик",
+          "text": "[изображение] Тут текст не помещается на телефоне"
+        },
+        {
+          "id": "m4",
+          "batch": 1,
+          "author": "заказчик",
+          "text": "В контактах добавьте почту info@example.com"
+        },
+        {
+          "id": "m5",
+          "batch": 2,
+          "author": "заказчик",
+          "text": "Ещё заметил: заголовок на телефоне в три строки, сократите до двух"
+        },
+        {
+          "id": "m6",
+          "batch": 2,
+          "author": "заказчик",
+          "text": "И почту продублируйте в подвале"
+        }
+      ],
+      "expected_versions": [
+        {
+          "items": [
+            {
+              "key": "services",
+              "kind": "edit",
+              "element": "Главная",
+              "action": "Блок с услугами поставить выше формы",
+              "state": "active",
+              "source": [
+                "m2"
+              ]
+            },
+            {
+              "key": "mobile_text",
+              "kind": "edit",
+              "element": "Текст на телефоне",
+              "action": "Исправить в месте со скриншота",
+              "state": "active",
+              "source": [
+                "m3"
+              ]
+            },
+            {
+              "key": "email_contacts",
+              "kind": "edit",
+              "element": "Контакты",
+              "action": "Добавить info@example.com",
+              "state": "active",
+              "source": [
+                "m4"
+              ]
+            }
+          ],
+          "clarifications": [],
+          "after_batch": 1,
+          "changes": {
+            "added": [
+              "services",
+              "mobile_text",
+              "email_contacts"
+            ],
+            "changed": [],
+            "cancelled": []
+          }
+        },
+        {
+          "items": [
+            {
+              "key": "services",
+              "kind": "edit",
+              "element": "Главная",
+              "action": "Блок с услугами поставить выше формы",
+              "state": "active",
+              "source": [
+                "m2"
+              ]
+            },
+            {
+              "key": "mobile_text",
+              "kind": "edit",
+              "element": "Текст на телефоне",
+              "action": "Исправить в месте со скриншота",
+              "state": "active",
+              "source": [
+                "m3"
+              ]
+            },
+            {
+              "key": "email_contacts",
+              "kind": "edit",
+              "element": "Контакты",
+              "action": "Добавить info@example.com",
+              "state": "active",
+              "source": [
+                "m4"
+              ]
+            },
+            {
+              "key": "mobile_heading",
+              "kind": "edit",
+              "element": "Заголовок на телефоне",
+              "action": "Сократить до двух строк",
+              "state": "active",
+              "source": [
+                "m5"
+              ]
+            },
+            {
+              "key": "email_footer",
+              "kind": "edit",
+              "element": "Подвал",
+              "action": "Продублировать info@example.com",
+              "state": "active",
+              "source": [
+                "m6"
+              ]
+            }
+          ],
+          "clarifications": [],
+          "changes": {
+            "added": [
+              "mobile_heading",
+              "email_footer"
+            ],
+            "changed": [],
+            "cancelled": []
+          },
+          "after_batch": 2
+        }
+      ]
+    }
+  ]
+}

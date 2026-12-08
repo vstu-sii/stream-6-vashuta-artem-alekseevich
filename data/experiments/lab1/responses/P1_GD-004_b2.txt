@@ -1,0 +1,59 @@
+{
+  "summary": "Заказчик заменил требование к синему фону баннера на бежевый, как на сайте, и добавил правку начертания цены. Исполнитель сообщил о выполнении предыдущей правки, но актуальная версия не согласована.",
+  "items": [
+    {
+      "key": "banner_background_color",
+      "kind": "requirement",
+      "element": "Фон баннера",
+      "action": "Сделать фон бежевым, как на сайте",
+      "state": "changed",
+      "sources": [
+        {
+          "message_id": "m1",
+          "quote": "Фон баннера сделайте синим"
+        },
+        {
+          "message_id": "m3",
+          "quote": "Хм, нет, синий мрачно. Давайте всё-таки бежевый, как на сайте"
+        }
+      ]
+    },
+    {
+      "key": "price_font_weight",
+      "kind": "edit",
+      "element": "Шрифт цены",
+      "action": "Увеличить жирность шрифта цены относительно текущего начертания",
+      "state": "active",
+      "sources": [
+        {
+          "message_id": "m4",
+          "quote": "и шрифт цены пожирнее"
+        }
+      ]
+    }
+  ],
+  "clarifications": [
+    {
+      "question": "Какой сайт или конкретный оттенок бежевого необходимо использовать в качестве образца для фона баннера?",
+      "kind": "missing_info",
+      "related_keys": [
+        "banner_background_color"
+      ],
+      "sources": [
+        {
+          "message_id": "m3",
+          "quote": "Давайте всё-таки бежевый, как на сайте"
+        }
+      ]
+    }
+  ],
+  "changes": {
+    "added": [
+      "price_font_weight"
+    ],
+    "changed": [
+      "banner_background_color"
+    ],
+    "cancelled": []
+  }
+}

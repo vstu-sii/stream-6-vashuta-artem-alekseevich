@@ -324,3 +324,24 @@ lab1-delivery-initiation
 ```text
 Lab1: Delivery — Initiation Deliverables
 ```
+
+
+## ЛР1 — AI Engineer
+
+Статус и состав пакета: [docs/lab1-ai-engineer.md](docs/lab1-ai-engineer.md).
+
+- [Ресёрч и ADR выбора AI-подхода](docs/research.md).
+- [Кандидаты моделей и токен-бюджет](docs/model-candidates.md).
+- [Результаты 20 реальных ответов ChatGPT](docs/experiments/lab1.md).
+- [Ноутбук оценки](notebooks/lab1.ipynb).
+
+Проверка сохранённых результатов на CPU, без API и GPU:
+
+```bash
+python3 scripts/test_lab1_eval.py
+python3 scripts/lab1_eval.py
+python3 scripts/run_lab1_notebook.py
+```
+
+Для следующего учебного прототипа выбран P1. Ограничения precision,
+уточнений и смыслового ревью ассистентом раскрыты в отчёте.

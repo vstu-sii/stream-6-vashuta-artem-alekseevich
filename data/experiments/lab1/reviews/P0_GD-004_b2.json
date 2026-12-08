@@ -1,0 +1,20 @@
+{
+  "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+  "reviewed_at": "2026-12-08",
+  "review_method": "Explicit comparison with fixed reference; one-to-one matching; no model re-runs; source validation by code",
+  "response_sha256": "4b14184244660fcaa3d3b5d866cdc800fac1de6419aae29000b5ae964f8f8a57",
+  "matches": [
+    {
+      "pred_key": "banner_background",
+      "gold_key": "background"
+    },
+    {
+      "pred_key": "price_font_weight",
+      "gold_key": "price_font"
+    }
+  ],
+  "clarification_matches": [],
+  "summary_supported": true,
+  "history_correct": true,
+  "notes": "Замена и добавление верны. Два дополнительных вопроса отсутствуют в эталоне; kind фона=requirement вместо edit фиксируется отдельно."
+}

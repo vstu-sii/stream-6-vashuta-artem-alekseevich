@@ -18,3 +18,7 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local working files and notebook checkpoints
+/work/
+.ipynb_checkpoints/

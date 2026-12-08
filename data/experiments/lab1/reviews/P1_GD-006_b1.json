@@ -1,0 +1,33 @@
+{
+  "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+  "reviewed_at": "2026-12-08",
+  "review_method": "Explicit comparison with fixed reference; one-to-one matching; no model re-runs; source validation by code",
+  "response_sha256": "47f3032c13485f5ef8837d36906dced5661b2ca549abe4189e735d05b829e736",
+  "matches": [
+    {
+      "pred_key": "visual_style",
+      "gold_key": "appearance"
+    },
+    {
+      "pred_key": "typography",
+      "gold_key": "fonts"
+    },
+    {
+      "pred_key": "footer_address",
+      "gold_key": "address"
+    }
+  ],
+  "clarification_matches": [
+    {
+      "pred_index": 0,
+      "gold_index": 0
+    },
+    {
+      "pred_index": 1,
+      "gold_index": 1
+    }
+  ],
+  "summary_supported": true,
+  "history_correct": true,
+  "notes": "Все состояния правильные. Вопрос 0 про визуальное направление соответствует первому эталонному; вопрос 1 про ожидаемые изменения шрифтов — второму, несмотря на перефразирование."
+}

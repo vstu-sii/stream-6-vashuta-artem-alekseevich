@@ -1,0 +1,16 @@
+{
+  "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+  "reviewed_at": "2026-12-08",
+  "review_method": "Explicit comparison with fixed reference; one-to-one matching; no model re-runs; source validation by code",
+  "response_sha256": "f4e23c61cc277ce3370c20b6d7cb37bbdd1a7145532603ac8a5b0f28b3c8ff3e",
+  "matches": [
+    {
+      "pred_key": "banner_background_color",
+      "gold_key": "background"
+    }
+  ],
+  "clarification_matches": [],
+  "summary_supported": true,
+  "history_correct": true,
+  "notes": "Содержание и active верны; kind=requirement расходится с edit эталона, этот атрибут не входит в метрики совпадения/состояния. Вопрос об оттенке лишний по эталону."
+}

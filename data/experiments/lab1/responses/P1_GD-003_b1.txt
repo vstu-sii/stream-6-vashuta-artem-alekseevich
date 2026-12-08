@@ -1,0 +1,40 @@
+{
+  "summary": "Заказчик запросил две правки макета: удалить блок с отзывами и сократить заголовок на первом экране до «Ремонт под ключ». Обе правки актуальны, выполнение не подтверждено.",
+  "items": [
+    {
+      "key": "reviews_block_remove",
+      "kind": "edit",
+      "element": "Блок с отзывами",
+      "action": "Удалить блок с отзывами.",
+      "state": "active",
+      "sources": [
+        {
+          "message_id": "m1",
+          "quote": "Уберите блок с отзывами, он лишний"
+        }
+      ]
+    },
+    {
+      "key": "first_screen_heading",
+      "kind": "edit",
+      "element": "Заголовок на первом экране",
+      "action": "Заменить текущий заголовок на «Ремонт под ключ».",
+      "state": "active",
+      "sources": [
+        {
+          "message_id": "m2",
+          "quote": "Заголовок на первом экране слишком длинный, сократите до \"Ремонт под ключ\""
+        }
+      ]
+    }
+  ],
+  "clarifications": [],
+  "changes": {
+    "added": [
+      "reviews_block_remove",
+      "first_screen_heading"
+    ],
+    "changed": [],
+    "cancelled": []
+  }
+}

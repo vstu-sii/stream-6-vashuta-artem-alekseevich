@@ -1,0 +1,206 @@
+{
+  "created_on": "2026-12-08",
+  "schema_version": 1,
+  "runs": [
+    {
+      "run_id": "P0_GD-001_b1",
+      "prompt_id": "P0",
+      "case_id": "GD-001",
+      "after_batch": 1,
+      "request": "data/experiments/lab1/requests/P0_GD-001_b1.txt",
+      "request_sha256": "aa7e240b48d114c025723463d1fe807eadb65fc23dbb99df7c1c53b2d300cdaf",
+      "response": "data/experiments/lab1/responses/P0_GD-001_b1.txt",
+      "review": "data/experiments/lab1/reviews/P0_GD-001_b1.json"
+    },
+    {
+      "run_id": "P0_GD-003_b1",
+      "prompt_id": "P0",
+      "case_id": "GD-003",
+      "after_batch": 1,
+      "request": "data/experiments/lab1/requests/P0_GD-003_b1.txt",
+      "request_sha256": "92e3f8495ffeea0c10be9725ce49da74159377317dc9640bdd3da8ae2202dc5c",
+      "response": "data/experiments/lab1/responses/P0_GD-003_b1.txt",
+      "review": "data/experiments/lab1/reviews/P0_GD-003_b1.json"
+    },
+    {
+      "run_id": "P0_GD-003_b2",
+      "prompt_id": "P0",
+      "case_id": "GD-003",
+      "after_batch": 2,
+      "request": "data/experiments/lab1/requests/P0_GD-003_b2.txt",
+      "request_sha256": "15416ccde8cb1653e5b962e6802388bb6ffdd58f1da493138b3e457040cc376c",
+      "response": "data/experiments/lab1/responses/P0_GD-003_b2.txt",
+      "review": "data/experiments/lab1/reviews/P0_GD-003_b2.json"
+    },
+    {
+      "run_id": "P0_GD-004_b1",
+      "prompt_id": "P0",
+      "case_id": "GD-004",
+      "after_batch": 1,
+      "request": "data/experiments/lab1/requests/P0_GD-004_b1.txt",
+      "request_sha256": "15bf1526e7d7c4d29ba3c1e1355a336ad0555edccf87b0b69364499ef02672ef",
+      "response": "data/experiments/lab1/responses/P0_GD-004_b1.txt",
+      "review": "data/experiments/lab1/reviews/P0_GD-004_b1.json"
+    },
+    {
+      "run_id": "P0_GD-004_b2",
+      "prompt_id": "P0",
+      "case_id": "GD-004",
+      "after_batch": 2,
+      "request": "data/experiments/lab1/requests/P0_GD-004_b2.txt",
+      "request_sha256": "a707fdcef1862308dcd754c6f2e9a5142a69e51050a70f02ac25f620ae8faca5",
+      "response": "data/experiments/lab1/responses/P0_GD-004_b2.txt",
+      "review": "data/experiments/lab1/reviews/P0_GD-004_b2.json"
+    },
+    {
+      "run_id": "P0_GD-006_b1",
+      "prompt_id": "P0",
+      "case_id": "GD-006",
+      "after_batch": 1,
+      "request": "data/experiments/lab1/requests/P0_GD-006_b1.txt",
+      "request_sha256": "3718350cc75543baa344b9d950f987521159c54795a6b261e4ffed29627af490",
+      "response": "data/experiments/lab1/responses/P0_GD-006_b1.txt",
+      "review": "data/experiments/lab1/reviews/P0_GD-006_b1.json"
+    },
+    {
+      "run_id": "P0_GD-011_b1",
+      "prompt_id": "P0",
+      "case_id": "GD-011",
+      "after_batch": 1,
+      "request": "data/experiments/lab1/requests/P0_GD-011_b1.txt",
+      "request_sha256": "6186fea54c5e1bb6c98000004db7d5d9fb857952c284a35cab24b053c31b207e",
+      "response": "data/experiments/lab1/responses/P0_GD-011_b1.txt",
+      "review": "data/experiments/lab1/reviews/P0_GD-011_b1.json"
+    },
+    {
+      "run_id": "P0_GD-011_b2",
+      "prompt_id": "P0",
+      "case_id": "GD-011",
+      "after_batch": 2,
+      "request": "data/experiments/lab1/requests/P0_GD-011_b2.txt",
+      "request_sha256": "ed3b467bd4b416468842b29788270a1740faab22fd8a7e3874d126e5e3896e76",
+      "response": "data/experiments/lab1/responses/P0_GD-011_b2.txt",
+      "review": "data/experiments/lab1/reviews/P0_GD-011_b2.json"
+    },
+    {
+      "run_id": "P0_GD-012_b1",
+      "prompt_id": "P0",
+      "case_id": "GD-012",
+      "after_batch": 1,
+      "request": "data/experiments/lab1/requests/P0_GD-012_b1.txt",
+      "request_sha256": "c561fe4732c100b4e4dc00d677359dfb96fc78cfe414e9e1ff2970e0fccb5fba",
+      "response": "data/experiments/lab1/responses/P0_GD-012_b1.txt",
+      "review": "data/experiments/lab1/reviews/P0_GD-012_b1.json"
+    },
+    {
+      "run_id": "P0_GD-012_b2",
+      "prompt_id": "P0",
+      "case_id": "GD-012",
+      "after_batch": 2,
+      "request": "data/experiments/lab1/requests/P0_GD-012_b2.txt",
+      "request_sha256": "21ae2a05a129c0d1fa30752898eec47c407eada419711cabda280cc973c3beaf",
+      "response": "data/experiments/lab1/responses/P0_GD-012_b2.txt",
+      "review": "data/experiments/lab1/reviews/P0_GD-012_b2.json"
+    },
+    {
+      "run_id": "P1_GD-001_b1",
+      "prompt_id": "P1",
+      "case_id": "GD-001",
+      "after_batch": 1,
+      "request": "data/experiments/lab1/requests/P1_GD-001_b1.txt",
+      "request_sha256": "315efa7ba7c196601e4346fffe7cb1597d09bc1f74aaeee93552123b7134972e",
+      "response": "data/experiments/lab1/responses/P1_GD-001_b1.txt",
+      "review": "data/experiments/lab1/reviews/P1_GD-001_b1.json"
+    },
+    {
+      "run_id": "P1_GD-003_b1",
+      "prompt_id": "P1",
+      "case_id": "GD-003",
+      "after_batch": 1,
+      "request": "data/experiments/lab1/requests/P1_GD-003_b1.txt",
+      "request_sha256": "96a40768902dcc9a37b7f6be32c2a14b05af3f1877401b23cc2eeb7ab4941536",
+      "response": "data/experiments/lab1/responses/P1_GD-003_b1.txt",
+      "review": "data/experiments/lab1/reviews/P1_GD-003_b1.json"
+    },
+    {
+      "run_id": "P1_GD-003_b2",
+      "prompt_id": "P1",
+      "case_id": "GD-003",
+      "after_batch": 2,
+      "request": "data/experiments/lab1/requests/P1_GD-003_b2.txt",
+      "request_sha256": "b4550b1977b28268479b6a18f594d7f583fe4c0161b1144561f0e41dde189d50",
+      "response": "data/experiments/lab1/responses/P1_GD-003_b2.txt",
+      "review": "data/experiments/lab1/reviews/P1_GD-003_b2.json"
+    },
+    {
+      "run_id": "P1_GD-004_b1",
+      "prompt_id": "P1",
+      "case_id": "GD-004",
+      "after_batch": 1,
+      "request": "data/experiments/lab1/requests/P1_GD-004_b1.txt",
+      "request_sha256": "f7b69a1d1959b3d885b72fe56cbbb46d9a70ab40f2ff53b11c3890bd7f5a0e17",
+      "response": "data/experiments/lab1/responses/P1_GD-004_b1.txt",
+      "review": "data/experiments/lab1/reviews/P1_GD-004_b1.json"
+    },
+    {
+      "run_id": "P1_GD-004_b2",
+      "prompt_id": "P1",
+      "case_id": "GD-004",
+      "after_batch": 2,
+      "request": "data/experiments/lab1/requests/P1_GD-004_b2.txt",
+      "request_sha256": "a9af58cd77a6f4e8c0129d0ebfa66d22e95264cb2650a46f2ffa9ccc1208ece2",
+      "response": "data/experiments/lab1/responses/P1_GD-004_b2.txt",
+      "review": "data/experiments/lab1/reviews/P1_GD-004_b2.json"
+    },
+    {
+      "run_id": "P1_GD-006_b1",
+      "prompt_id": "P1",
+      "case_id": "GD-006",
+      "after_batch": 1,
+      "request": "data/experiments/lab1/requests/P1_GD-006_b1.txt",
+      "request_sha256": "dbdcd75a5c89bfff7cfc49ba4a1ea5edec89133e50dd1a8c3a8dd102968cfb2c",
+      "response": "data/experiments/lab1/responses/P1_GD-006_b1.txt",
+      "review": "data/experiments/lab1/reviews/P1_GD-006_b1.json"
+    },
+    {
+      "run_id": "P1_GD-011_b1",
+      "prompt_id": "P1",
+      "case_id": "GD-011",
+      "after_batch": 1,
+      "request": "data/experiments/lab1/requests/P1_GD-011_b1.txt",
+      "request_sha256": "ea6560f1637612fd92d624a046efa0a05031ccfcb3f39b41cb7e7f37709e5358",
+      "response": "data/experiments/lab1/responses/P1_GD-011_b1.txt",
+      "review": "data/experiments/lab1/reviews/P1_GD-011_b1.json"
+    },
+    {
+      "run_id": "P1_GD-011_b2",
+      "prompt_id": "P1",
+      "case_id": "GD-011",
+      "after_batch": 2,
+      "request": "data/experiments/lab1/requests/P1_GD-011_b2.txt",
+      "request_sha256": "69cc8582578b2b1440bf7ad2d1f6769b3370e8a047260a9f4c146b5268059c7a",
+      "response": "data/experiments/lab1/responses/P1_GD-011_b2.txt",
+      "review": "data/experiments/lab1/reviews/P1_GD-011_b2.json"
+    },
+    {
+      "run_id": "P1_GD-012_b1",
+      "prompt_id": "P1",
+      "case_id": "GD-012",
+      "after_batch": 1,
+      "request": "data/experiments/lab1/requests/P1_GD-012_b1.txt",
+      "request_sha256": "47e4cb789781278a66128d70ae1e6c286341190da5d79e7d2e2e645c24e3df5c",
+      "response": "data/experiments/lab1/responses/P1_GD-012_b1.txt",
+      "review": "data/experiments/lab1/reviews/P1_GD-012_b1.json"
+    },
+    {
+      "run_id": "P1_GD-012_b2",
+      "prompt_id": "P1",
+      "case_id": "GD-012",
+      "after_batch": 2,
+      "request": "data/experiments/lab1/requests/P1_GD-012_b2.txt",
+      "request_sha256": "b1deac0de58587db1939e8160ec00581b8ca884b2625cc655daa8360cf516147",
+      "response": "data/experiments/lab1/responses/P1_GD-012_b2.txt",
+      "review": "data/experiments/lab1/reviews/P1_GD-012_b2.json"
+    }
+  ]
+}

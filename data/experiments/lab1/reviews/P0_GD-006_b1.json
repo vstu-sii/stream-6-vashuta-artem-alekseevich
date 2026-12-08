@@ -1,0 +1,29 @@
+{
+  "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+  "reviewed_at": "2026-12-08",
+  "review_method": "Explicit comparison with fixed reference; one-to-one matching; no model re-runs; source validation by code",
+  "response_sha256": "852c8779e2ba88cec9e092f3246b7d241241af8382274bc8de9f7c14b3853610",
+  "matches": [
+    {
+      "pred_key": "modern_style",
+      "gold_key": "appearance"
+    },
+    {
+      "pred_key": "typography",
+      "gold_key": "fonts"
+    },
+    {
+      "pred_key": "bottom_address",
+      "gold_key": "address"
+    }
+  ],
+  "clarification_matches": [
+    {
+      "pred_index": 0,
+      "gold_index": 0
+    }
+  ],
+  "summary_supported": true,
+  "history_correct": true,
+  "notes": "Шрифты ошибочно active вместо needs_clarification. Вопрос 0 соответствует запросу визуального направления/референса. Вопрос 1 повторно раскрывает ту же потребность и не получает второй зачёт. Вопрос 2 о предпочтениях/брендбуке не выясняет, где и какие шрифты требуется менять; строгого совпадения со вторым эталонным вопросом нет."
+}
