@@ -51,6 +51,8 @@ project_member .. approval : проверка роли триггером
 entity checklist_version {
  * project_id : INTEGER <<PK,FK>>
  * number : INTEGER <<PK>>
+ approved_by : TEXT
+ approved_at : TEXT (UTC)
 }
 entity checklist_change {
  * project_id : INTEGER <<PK,FK>>
@@ -62,5 +64,5 @@ entity checklist_change {
 project ||--o{ checklist_version
 checklist_version ||--|{ checklist_change
 approval |o--o| checklist_change
-revision ||--o| checklist_change
+revision ||--o| checklist_change : (edit_id, revision_version) references (edit_id, version)
 @enduml

@@ -16,7 +16,11 @@ def accept_batch(db: sqlite3.Connection, project_id, designer_id, proposals, exp
         if current != expected_version:
             raise ValueError("stale checklist")
         number = current + 1
-        db.execute("INSERT INTO checklist_version VALUES (?, ?)", (project_id, number))
+        db.execute(
+            "INSERT INTO checklist_version (project_id, number, approved_by, approved_at) "
+            "VALUES (?, ?, ?, CURRENT_TIMESTAMP)",
+            (project_id, number, designer_id),
+        )
         for proposal_id in proposals:
             item = db.execute(
                 "SELECT edit_id, base_version FROM proposal WHERE id=? AND project_id=?",

@@ -9,13 +9,13 @@ services:
       - sh
       - -ec
       - |
-        python -c "import os, sqlite3, pathlib; sqlite3.connect(os.environ['DB_PATH']).executescript(pathlib.Path('/schema.sql').read_text())"
+        python /database/initialize.py
         exec uvicorn app.main:app --host ${APP_HOST:-0.0.0.0} --port 8000 --reload
     ports:
       - "${APP_PORT:-8000}:8000"
     volumes:
       - ./app:/app/app
-      - ./database/schema.sql:/schema.sql:ro
+      - ./database:/database:ro
       - project-data:/data
     networks: [frontend, backend]
     healthcheck:

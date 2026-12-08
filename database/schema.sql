@@ -65,6 +65,8 @@ END;
 CREATE TABLE IF NOT EXISTS checklist_version (
     project_id INTEGER NOT NULL REFERENCES project(id),
     number INTEGER NOT NULL CHECK (number >= 0),
+    approved_by TEXT,
+    approved_at TEXT,
     PRIMARY KEY (project_id, number)
 );
 CREATE TABLE IF NOT EXISTS checklist_change (
@@ -80,8 +82,16 @@ CREATE TABLE IF NOT EXISTS checklist_change (
     FOREIGN KEY (edit_id, revision_version) REFERENCES revision(edit_id, version)
         DEFERRABLE INITIALLY DEFERRED
 );
+CREATE TRIGGER IF NOT EXISTS require_confirmation_metadata
+BEFORE INSERT ON checklist_version WHEN NEW.number > 0
+BEGIN
+    SELECT CASE WHEN NEW.approved_at IS NULL OR NOT EXISTS (
+        SELECT 1 FROM project_member WHERE project_id=NEW.project_id
+          AND user_id=NEW.approved_by AND role='designer'
+    ) THEN RAISE(ABORT, 'designer and confirmation time required') END;
+END;
 -- Existing v2 projects enter the new history at their last accepted state.
-INSERT INTO checklist_version
+INSERT INTO checklist_version (project_id, number)
 SELECT DISTINCT r.project_id, 0 FROM revision r
 WHERE NOT EXISTS (SELECT 1 FROM checklist_version v WHERE v.project_id=r.project_id);
 INSERT INTO checklist_change

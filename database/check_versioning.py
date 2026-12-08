@@ -40,5 +40,10 @@ with TemporaryDirectory() as tmp:
         rows = db.execute(query, {'project_id':1,'number':number}).fetchall()
         assert [row[1] for row in rows] == expected
         print(f"PASS restored checklist v{number}: {expected}")
+    metadata = db.execute(
+        "SELECT approved_by, datetime(approved_at) FROM checklist_version ORDER BY number"
+    ).fetchall()
+    assert len(metadata) == 2 and all(user == 'D' and stamp for user, stamp in metadata)
+    print("PASS both confirmed versions retain designer and UTC timestamp")
     assert db.execute('PRAGMA foreign_key_check').fetchall() == []
     db.close()
