@@ -21,17 +21,22 @@ nav{margin:0 0 26px;gap:6px}
 nav span{flex:1;text-align:center;border-top:4px solid #cdd8da;padding-top:8px;font-size:13px;font-weight:650;color:#5a7075}
 nav .current{border-color:#d2832f;color:#91490c}
 nav .past{border-color:#00796b;color:#006658}
-.grid{display:grid;grid-template-columns:1.8fr 1fr;gap:20px;align-items:start}
-section,aside{background:white;border:1px solid #d5dfe0;padding:24px;border-radius:16px}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:20px;align-items:start}
+section,aside{min-width:0;overflow-wrap:anywhere;background:white;border:1px solid #d5dfe0;padding:24px;border-radius:16px}
 aside{background:#e5efee}
 aside p{font-size:15px}
 button,input,textarea,select{font:inherit;border:1px solid #98adaf;border-radius:8px;padding:10px 14px;color:inherit;max-width:100%}
 textarea,input,select{width:100%;margin:5px 0 12px;background:white}
 textarea{resize:vertical;min-height:84px}
 button{background:#006c61;color:white;border:1px solid #006c61;cursor:pointer;font-weight:600}
+button:disabled{opacity:.55;cursor:default}
 button:hover{filter:brightness(.91)}
 button.secondary{color:#174c4d;background:white;border-color:#acc1c2}
 button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d78a37;outline-offset:2px}
+fieldset{border:0;padding:0;margin:16px 0;min-width:0}
+legend{font-weight:650;padding:0;margin-bottom:8px}
+.option{display:flex;align-items:flex-start;gap:8px;padding:9px 0;cursor:pointer}
+.option input{flex:none;width:auto;margin:5px 0;accent-color:#006c61}
 label{display:block;font-weight:550;font-size:15px}
 summary{cursor:pointer;color:#006057;font-weight:600}
 details,.box{background:#f3f6f7;border-radius:10px;padding:13px 15px;margin-bottom:14px;overflow-wrap:anywhere}
@@ -49,7 +54,7 @@ li{margin:8px 0}
 hr{border:0;border-top:1px solid #c3d6d4;margin:18px 0}
 @media(max-width:700px){.grid{grid-template-columns:1fr}header div,main{padding:16px}section,aside{padding:18px}nav span{font-size:11px}}
 </style>
-<header><div><b>Правки</b><span>Макет для проверки сценариев · ЛР2 · 1.0</span></div></header>
+<header><div><b>Правки</b><span>Макет для проверки сценариев · ЛР2 · 1.1</span></div></header>
 <main>
 <nav id="steps" aria-label="Ход проверки"></nav>
 <h1 id="title" tabindex="-1">Как работать с макетом</h1>
@@ -58,7 +63,7 @@ hr{border:0;border-top:1px solid #c3d6d4;margin:18px 0}
 <div class="grid">
 <section id="activity">
 <h2>Перед началом</h2>
-<p>Используйте только учебные сообщения. Ответы системы подготовлены заранее. Реальные файлы и личные данные не нужны.</p>
+<p>Используйте только учебные сообщения. Ответы системы подготовлены заранее. В некоторых заданиях выберите ответ о результате. В протокол попадёт первый выбор. Реальные файлы и личные данные не нужны.</p>
 <p>Если стало непонятно, запишите вопрос рядом с заданием. Можно остановить любой сценарий и перейти к следующему.</p>
 <p>В конце скачайте протокол. До скачивания записи хранятся только в этой вкладке и исчезнут при обновлении страницы.</p>
 <button id="start">Начать проверку</button>
@@ -83,7 +88,7 @@ hr{border:0;border-top:1px solid #c3d6d4;margin:18px 0}
 const byId=id=>document.getElementById(id);
 const activity=byId('activity'), panel=byId('panel');
 const cases=[
- ['Создать проект','Создайте проект «Весна» для нового заказа. Добавьте учебную переписку и проверьте, как сохранились сообщения.'],
+ ['Создать проект','Создайте проект «Весна». Перенесите две учебные реплики по порядку, каждую с новой строки. Проверьте сохранённый текст.'],
  ['Получить первый чек-лист','У проекта уже есть переписка. Получите предложение и найдите исходное сообщение о цвете фона. Оставьте список на проверке.'],
  ['Обновить требования','Сравните новые пожелания с принятой версией. Выясните, что изменилось и что больше не нужно делать. Проверьте основания обеих правок. Оставьте обновление в черновике.'],
  ['Разобраться с противоречием','Два представителя заказчика по-разному описали логотип. Выясните, что нужно уточнить, и учтите ответ заказчика.'],
@@ -92,7 +97,7 @@ const cases=[
 ];
 const id=i=>'UC-0'+(i+1);
 const reports=[];
-let index=0, events=[], complete=false, started;
+let index=0, events=[], complete=false, started, answer;
 const time=()=>new Date().toISOString();
 const action=(key,fn)=>{byId(key).onclick=fn};
 const record=text=>events.push(time()+' '+text);
@@ -113,11 +118,42 @@ function inspect(keys,fn){
   };
  }
 }
+// Фиксируем первый ответ без подсказки. Оценку даёт наблюдатель.
+function ask(prompt,options){
+ const group=document.createElement('fieldset');
+ const legend=document.createElement('legend');
+ legend.textContent=prompt;
+ group.append(legend);
+ for(const option of options){
+  const label=document.createElement('label');
+  label.className='option';
+  const radio=document.createElement('input');
+  radio.type='radio';
+  radio.name='choice';
+  radio.value=option;
+  label.append(radio,document.createTextNode(option));
+  group.append(label);
+ }
+ const submit=document.createElement('button');
+ submit.textContent='Записать ответ';
+ submit.disabled=true;
+ group.onchange=()=>{submit.disabled=false};
+ submit.onclick=()=>{
+  const selected=group.querySelector('input:checked');
+  if(!selected || answer) return;
+  answer=selected.value;
+  group.disabled=true;
+  submit.remove();
+  finish('Записан ответ на вопрос «'+prompt+'»');
+ };
+ activity.append(group,submit);
+ byId('progress').textContent='Выберите ответ и запишите его. Если возник вопрос, укажите его ниже.';
+}
 function finish(text){
  if(complete) return;
  complete=true;
  record(text);
- byId('progress').textContent='Результат получен. Отметьте, возникали ли вопросы.';
+ byId('progress').textContent='Действия записаны. Отметьте, возникали ли вопросы.';
  byId('next').textContent='Завершить задание';
 }
 function create(){
@@ -128,9 +164,11 @@ function create(){
  ${button('preview','Предпросмотр')}<p role="alert" class="danger" id="notice"></p>
  <div id="previewBox" hidden><div class="box" id="messages" style="white-space:pre-line"></div>${button('save','Сохранить проект')}</div>`);
  const chat=byId('chat'), name=byId('name');
+ const sample=['Сделайте фон синим.', 'Уберите рамку.'];
+ const normalize=text=>text.trim().toLowerCase().replace(/^заказчик\s*[:·]\s*/,'').replace(/\s+/g,' ').replace(/[.!]+$/,'');
  const hide=()=>{byId('previewBox').hidden=true};
  name.oninput=chat.oninput=hide;
- action('insert',()=>{chat.value='Заказчик: Сделайте фон синим.\nЗаказчик: Уберите рамку.';hide()});
+ action('insert',()=>{chat.value=sample.map(line=>'Заказчик: '+line).join('\n');hide()});
  action('preview',()=>{
   const lines=chat.value.trim().split(/\n+/).map(s=>s.trim()).filter(Boolean);
   if(!name.value.trim()||!lines.length){byId('notice').textContent='Нужны название и текст.';return}
@@ -140,8 +178,14 @@ function create(){
   record('Открыт предпросмотр');
  });
  action('save',()=>{
-  if(!/весна/i.test(name.value)||!/синим[\s\S]*рамку/i.test(chat.value)){
-   byId('notice').textContent='Сверьте название и порядок учебных сообщений с заданием.';return;
+  const input=chat.value.trim().split(/\n+/).filter(line=>line.trim()).map(normalize);
+  if(name.value.trim().toLowerCase().replace(/^«весна»$/,'весна')!=='весна'){
+   byId('notice').textContent='Сверьте название проекта с заданием.';
+   record('Название отличается от заданного');return;
+  }
+  if(input.length!==sample.length || sample.some((line,i)=>normalize(line)!==input[i])){
+   byId('notice').textContent='Нужны обе учебные реплики в исходном порядке. Проверьте текст и перенос строки.';
+   record('Переписка отличается от образца');return;
   }
   const saved=byId('messages').textContent;
   display('<span class="tag ok">Проект сохранён в макете</span><h2 id="project"></h2><div class="box" id="saved" style="white-space:pre-line"></div>');
@@ -156,7 +200,11 @@ function analyze(){
   record('Запущен первичный анализ');
   display(draft+'<h2>Две правки к баннеру</h2><p>1. Сделать фон синим</p>'+source('bg','Источник · М1','Заказчик · Сделайте фон синим.')+
    '<p>2. Убрать рамку</p>'+source('frame','Источник · М2','Заказчик · Уберите рамку.')+'<small>Открытых вопросов нет. Список ещё не опубликован.</small>');
-  inspect(['bg'],()=>finish('Проверен источник цвета в черновике'));
+  inspect(['bg'],()=>ask('В каком состоянии сейчас чек-лист?',[
+   'Он уже опубликован для заказчика.',
+   'Это предложение, дизайнер его ещё не принял.',
+   'Заказчик уже согласовал эти правки.'
+  ]));
  });
 }
 function update(){
@@ -166,14 +214,19 @@ function update(){
   display(draft+'<h2>Изменения к версии 1</h2><p>Замена · Бежевый фон</p>'+source('changed','История фона','М1 · Сделайте фон синим. → М3 · Вместо синего давайте бежевый.')+
    '<p>Отмена · Убирать рамку больше не нужно</p>'+source('cancelled','История рамки','М2 · Уберите рамку. → М4 · Рамку всё-таки оставляем.')+
    '<p>Без изменений · Заголовок «Весна»</p><small>Заказчику по-прежнему доступна версия 1.</small>');
-  inspect(['changed','cancelled'],()=>finish('Сверены замена и отмена. Принятая версия сохранена'));
+  inspect(['changed','cancelled'],()=>ask('Что изменится после принятия черновика?',[
+   'Фон станет бежевым, рамку нужно убрать.',
+   'Фон останется синим, рамку сохранят.',
+   'Фон станет бежевым, рамку сохранят. Заголовок останется прежним.'
+  ]));
  });
 }
 function clarify(){
  display(draft+'<h2>Что нужно уточнить</h2>'+source('conflict','Логотип · Два источника','М5 · Увеличьте логотип. М6 · Уменьшите логотип.')+
-  '<p>Какой размер логотипа нужен?</p><p class="meta">Критичный вопрос · До ответа размер не выбран.</p><div id="reply"></div>');
+  '<p>Какой размер логотипа нужен?</p><p class="meta">Критичный вопрос · До ответа размер не выбран.</p><div id="reply"><button id="question" disabled>Выбрать вопрос для переписки</button><p class="meta" id="reason">Сначала откройте обе реплики в разделе «Логотип · Два источника».</p></div>');
  inspect(['conflict'],()=>{
-  byId('reply').innerHTML=button('question','Выбрать вопрос для переписки');
+  byId('reason').remove();
+  byId('question').disabled=false;
   action('question',()=>{
    record('Выбран вопрос о размере');
    byId('reply').innerHTML='<div class="box">Ответ из учебной переписки<br>М7 · Согласовали ширину логотипа 48 мм.</div>'+button('resolve','Добавить ответ и обновить');
@@ -191,7 +244,8 @@ function approve(){
  let read=false;
  inspect(['quote'],()=>{read=true});
  action('review',()=>{
-  if(!read||byId('size').valueAsNumber!==32){byId('notice').textContent='Сверьте размер с исходной репликой.';record('Потребовалась повторная сверка');return}
+  if(!read){byId('notice').textContent='Откройте источник М8 для сверки размера.';record('Попытка проверки до открытия М8');return}
+  if(byId('size').valueAsNumber!==32){byId('notice').textContent='Сверьте размер с исходной репликой.';record('Потребовалась повторная сверка');return}
   record('Размер исправлен с 28 до 32 пт');
   display(draft+'<h2>Заголовок 32 пт · Подпись серая</h2><p>Источник · М8</p>'+button('accept','Принять рабочую версию'));
   action('accept',()=>{
@@ -210,12 +264,17 @@ function feedback(){
    if(!value){byId('notice').textContent='Введите текст замечания.';return}
    display('<span class="tag ok">Замечание сохранено в макете</span><h2>Версия 2 · Заголовок 32 пт</h2><div class="box" id="sent"></div><p>Ожидает рассмотрения дизайнером. Рабочая версия не изменилась.</p>');
    byId('sent').textContent=value;
-   finish('Замечание оставлено к версии 2 без изменения списка');
+   record('К версии 2 добавлено непустое замечание. Содержание проверяет наблюдатель.');
+   ask('Что произошло после отправки?',[
+    'Просьба сохранена к версии 2. Размер по-прежнему 32 пт.',
+    'Заголовок уже стал крупнее, опубликована версия 3.',
+    'Замечание осталось только в черновике.'
+   ]);
   });
  });
 }
 function showTask(){
- complete=false;events=[];started=time();
+ complete=false;answer='';events=[];started=time();
  byId('steps').innerHTML=cases.map((_,n)=>`<span class="${n===index?'current':n<index?'past':''}">${id(n)}</span>`).join('');
  byId('title').textContent=cases[index][0];
  byId('task').textContent=cases[index][1];
@@ -232,7 +291,7 @@ function showTask(){
   if(!help||((!complete||help==='Да')&&!notes)){
    byId('error').textContent='Выберите ответ. При остановке или вопросе заполните пояснение.';return;
   }
-  reports.push({started,end:time(),events,help,notes,complete});
+  reports.push({started,end:time(),events,help,notes,complete,answer});
   index++;
   if(index<cases.length) showTask();else summary();
  });
@@ -243,13 +302,13 @@ function summary(){
  byId('steps').innerHTML='';
  byId('title').textContent='Протокол проверки';
  byId('task').textContent='Скачайте файл до закрытия страницы и передайте его организатору. Окончательный результат проверит Product.';
- display('<h2>Действия в макете</h2><ol>'+reports.map((r,n)=>`<li>${id(n)} · ${r.complete?'Результат получен':'Остановка'} · Пояснения — ${r.help.toLowerCase()}</li>`).join('')+'</ol>');
- panel.innerHTML='<h2>Сохранить ответы</h2><p>В файл войдут время, действия, ответы и пояснения. Учебная переписка и текст замечания не выгружаются.</p>'+button('export','Скачать протокол .md');
+ display('<h2>Действия в макете</h2><ol>'+reports.map((r,n)=>`<li>${id(n)} · ${r.complete?'Действия записаны':'Остановка'} · Пояснения — ${r.help.toLowerCase()}</li>`).join('')+'</ol>');
+ panel.innerHTML='<h2>Сохранить ответы</h2><p>В файл войдут время, действия, выбранные ответы и пояснения. Учебная переписка и текст замечания не выгружаются.</p>'+button('export','Скачать протокол .md');
  action('export',()=>{
   const safe=s=>s.replace(/[\r\n]+/g,' ').replace(/[\[\]!*_`~|#\\]/g,c=>'\\'+c).replace(/[<>]/g,c=>c==='<'?'&lt;':'&gt;');
-  const content=['# Протокол проверки UC · Макет 1.0','Время UTC. Код участника, независимость, версию материалов и итог фиксирует организатор.'];
-  reports.forEach((r,n)=>content.push('## '+id(n)+' · '+cases[n][0],r.started+' — '+r.end,'Результат в макете — '+(r.complete?'получен':'остановка'),'Понадобились пояснения — '+r.help,'Комментарий — '+safe(r.notes||'нет'),r.events.map(e=>'- '+e).join('\n')));
-  const url=URL.createObjectURL(new Blob([content.join('\n\n')+'\n'],{type:'text/markdown;charset=utf-8'}));
+  const content=['# Протокол проверки UC · Макет 1.1','Время UTC. Код участника, независимость, версию материалов и итог фиксирует организатор.'];
+  reports.forEach((r,n)=>content.push('## '+id(n)+' · '+cases[n][0],r.started+' — '+r.end,'Ход задания — '+(r.complete?'действия записаны':'остановка'),r.answer?'Выбранный ответ — '+r.answer:'',n===5?'Смысл замечания и номер версии сверяет наблюдатель.':'','Понадобились пояснения — '+r.help,'Комментарий — '+safe(r.notes||'нет'),r.events.map(e=>'- '+e).join('\n')));
+  const url=URL.createObjectURL(new Blob([content.filter(Boolean).join('\n\n')+'\n'],{type:'text/markdown;charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download='UC-'+reports[0].started.replace(/[:.]/g,'-')+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
  });
  byId('title').focus();window.scrollTo(0,0);
