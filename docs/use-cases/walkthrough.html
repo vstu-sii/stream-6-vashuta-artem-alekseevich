@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Правки · Проверка сценариев</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4f4;color:#172e35;font:16px/1.53 system-ui,sans-serif}
+header{background:#123b40;color:white}
+header div,main{max-width:980px;margin:auto;padding:20px 24px}
+header div,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:21px;letter-spacing:-.4px}
+header span{font-size:14px;color:#c3e6dc}
+main{padding-top:32px}
+h1,h2,p{margin:0 0 14px}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.16;letter-spacing:-.7px}
+h2{font-size:20px;line-height:1.3}
+small,.meta{font-size:14px;color:#51656a}
+nav{margin:0 0 26px;gap:6px}
+nav span{flex:1;text-align:center;border-top:4px solid #cdd8da;padding-top:8px;font-size:13px;font-weight:650;color:#5a7075}
+nav .current{border-color:#d2832f;color:#91490c}
+nav .past{border-color:#00796b;color:#006658}
+.grid{display:grid;grid-template-columns:1.8fr 1fr;gap:20px;align-items:start}
+section,aside{background:white;border:1px solid #d5dfe0;padding:24px;border-radius:16px}
+aside{background:#e5efee}
+aside p{font-size:15px}
+button,input,textarea,select{font:inherit;border:1px solid #98adaf;border-radius:8px;padding:10px 14px;color:inherit;max-width:100%}
+textarea,input,select{width:100%;margin:5px 0 12px;background:white}
+textarea{resize:vertical;min-height:84px}
+button{background:#006c61;color:white;border:1px solid #006c61;cursor:pointer;font-weight:600}
+button:hover{filter:brightness(.91)}
+button.secondary{color:#174c4d;background:white;border-color:#acc1c2}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d78a37;outline-offset:2px}
+label{display:block;font-weight:550;font-size:15px}
+summary{cursor:pointer;color:#006057;font-weight:600}
+details,.box{background:#f3f6f7;border-radius:10px;padding:13px 15px;margin-bottom:14px;overflow-wrap:anywhere}
+details p{margin:10px 0 0}
+.tag{display:inline-block;background:#ffedd4;color:#824806;font-size:13px;padding:4px 10px;border-radius:6px;margin-bottom:12px;font-weight:700}
+.ok{background:#d9f3ea;color:#075e50}
+.danger{color:#923820}
+#activity{margin-bottom:20px}
+#progress{margin-top:16px;white-space:pre-line}
+#task{max-width:760px;margin-bottom:24px}
+#notice{min-height:24px;margin-top:8px}
+[hidden]{display:none!important}
+ol{padding-left:22px}
+li{margin:8px 0}
+hr{border:0;border-top:1px solid #c3d6d4;margin:18px 0}
+@media(max-width:700px){.grid{grid-template-columns:1fr}header div,main{padding:16px}section,aside{padding:18px}nav span{font-size:11px}}
+</style>
+<header><div><b>Правки</b><span>Макет для проверки сценариев · ЛР2 · 1.0</span></div></header>
+<main>
+<nav id="steps" aria-label="Ход проверки"></nav>
+<h1 id="title" tabindex="-1">Как работать с макетом</h1>
+<p id="task">Шесть независимых заданий о правках к макету. Первые пять вы проходите за дизайнера, последнее — за заказчика.</p>
+<div id="description"></div>
+<div class="grid">
+<section id="activity">
+<h2>Перед началом</h2>
+<p>Используйте только учебные сообщения. Ответы системы подготовлены заранее. Реальные файлы и личные данные не нужны.</p>
+<p>Если стало непонятно, запишите вопрос рядом с заданием. Можно остановить любой сценарий и перейти к следующему.</p>
+<p>В конце скачайте протокол. До скачивания записи хранятся только в этой вкладке и исчезнут при обновлении страницы.</p>
+<button id="start">Начать проверку</button>
+</section>
+<aside id="panel">
+<h2>Проверка без подсказок</h2>
+<p>Пройдите задания самостоятельно. Здесь проверяется понятность описания и макета. Результат не является оценкой ваших навыков.</p>
+<small>Офлайн · Данные остаются в браузере</small>
+</aside>
+</div>
+</main>
+<template id="flows">
+<details><summary>Описание UC-01</summary><p>подготовить отдельный проект с исходным текстом переписки для последующего анализа.</p><p>пользователь имеет право создать проект; есть текст заказа или выгрузка переписки.</p><ol><li>Дизайнер создаёт проект и указывает узнаваемое название (например, «Баннер весенней акции»).</li><li>Дизайнер вставляет текст переписки или выбирает поддерживаемую текстовую выгрузку чата.</li><li>Система показывает предпросмотр текста, включая различимые сообщения, авторов (если они указаны) и порядок следования.</li><li>Дизайнер проверяет, что не перепутал проект и переписку, и сохраняет вход.</li><li>Система сохраняет исходные сообщения в проекте и предлагает первичный анализ (UC-02).</li></ol></details>
+<details><summary>Описание UC-02</summary><p>получить из первичной переписки рабочее представление требований, правок и пробелов без ручного переписывания всего чата.</p><p>создан проект с непустой перепиской (UC-01); принятая версия чек-листа ещё не создана.</p><ol><li>Дизайнер выбирает сохранённую пачку переписки и запускает анализ.</li><li>Система формирует краткую сводку, список требований/правок и вопросы в блоке «Что нужно уточнить».</li><li>У каждого пункта показаны действие, объект, состояние и ссылки на сообщения-источники. Если данных недостаточно, пункт помечен needs_clarification.</li><li>Дизайнер открывает источник спорного пункта и сверяет его с текстом переписки.</li><li>Система показывает результат как предложение, не как уже согласованное решение. Дизайнер переходит к проверке и принятию (UC-05).</li></ol></details>
+<details><summary>Описание UC-03</summary><p>узнать, что добавилось, изменилось или отменилось в требованиях, и обновить рабочее состояние без потери истории.</p><p>у проекта есть принятая версия чек-листа и новая пачка сообщений. Если первая версия ещё не принята, дизайнер может дополнить вход и повторить UC-02. До первого подтверждения рабочая история остаётся пустой.</p><ol><li>Дизайнер добавляет следующую пачку сообщений к тому же проекту; предыдущие сообщения остаются доступны.</li><li>Система сравнивает новые сведения с текущим состоянием и предлагает обновление: added, changed, cancelled; неизменённые пункты сохраняются.</li><li>Для заменённого требования показана предлагаемая формулировка и прежняя в истории; для отменённого — причина/новое сообщение-источник и признак «не выполнять».</li><li>Дизайнер сравнивает версии и открывает сообщения, подтверждающие изменения.</li><li>Система сохраняет черновик обновления, не перезаписывая принятую версию без проверки; для подтверждения дизайнер переходит к UC-05.</li></ol></details>
+<details><summary>Описание UC-04</summary><p>до начала работы увидеть неоднозначные или противоречивые требования и понять, что нужно спросить у заказчика.</p><p>проект содержит исходную или новую пачку сообщений, в которой есть противоречие, неполное условие или непонятный запрос.</p><ol><li>Дизайнер запускает анализ (UC-02) или обновление (UC-03).</li><li>Система выделяет спорные пункты, помечает их needs_clarification и формулирует вопросы по существу.</li><li>Дизайнер видит ссылки на сообщения, которые вызвали неопределённость, и отличает критичные вопросы от необязательных.</li><li>Дизайнер выбирает, какие вопросы задать, и получает ответ через обычную переписку, без отправки сообщений системой.</li><li>Дизайнер добавляет полученный текст в следующей пачке и запускает обновление (UC-03) или повторяет UC-02 до первого принятия. Система предлагает снять неоднозначность на основании ответа.</li></ol></details>
+<details><summary>Описание UC-05</summary><p>превратить черновой результат AI в достоверный рабочий список, за который отвечает человек.</p><p>у проекта есть AI-предложение первого или обновлённого чек-листа (UC-02/UC-03).</p><ol><li>Дизайнер открывает предложенную версию с краткой сводкой, пунктами, вопросами и изменениями.</li><li>Дизайнер проверяет существенные пункты по сообщениям-источникам и замечает неверные формулировки или статусы.</li><li>При необходимости дизайнер исправляет пункт, удаляет выдуманный или добавляет пропущенный с указанием источника; система не меняет исходный текст сообщений.</li><li>Дизайнер видит исправленную версию и явно подтверждает её как рабочую.</li><li>Система сохраняет весь пакет одной версией, записывает автора и время в UTC. После успешной записи именно она становится текущей версией для исполнения и разрешённого просмотра заказчиком.</li></ol></details>
+<details><summary>Описание UC-06</summary><p>без перечитывания всей переписки увидеть актуальное рабочее состояние и передать замечание дизайнеру.</p><p>дизайнер принял рабочую версию (UC-05); заказчику предоставлен доступ к этому проекту; способ предоставления доступа описывает Delivery.</p><ol><li>Заказчик открывает разрешённый ему проект.</li><li>Система показывает последнюю принятую дизайнером версию: сводку, актуальные пункты и помеченные открытые вопросы.</li><li>Заказчик читает рабочее состояние и при необходимости оставляет замечание или пожелание к версии/пункту.</li><li>Система сохраняет замечание с номером просмотренной версии и показывает его дизайнеру, даже если за время ввода появилась новая версия.</li><li>Дизайнер решает, нужно ли учитывать обратную связь при следующем обновлении; сама она не меняет принятую версию автоматически.</li></ol></details>
+</template>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const activity=byId('activity'), panel=byId('panel');
+const cases=[
+ ['Создать проект','Создайте проект «Весна» для нового заказа. Добавьте учебную переписку и проверьте, как сохранились сообщения.'],
+ ['Получить первый чек-лист','У проекта уже есть переписка. Получите предложение и найдите исходное сообщение о цвете фона. Оставьте список на проверке.'],
+ ['Обновить требования','Сравните новые пожелания с принятой версией. Выясните, что изменилось и что больше не нужно делать. Проверьте основания обеих правок. Оставьте обновление в черновике.'],
+ ['Разобраться с противоречием','Два представителя заказчика по-разному описали логотип. Выясните, что нужно уточнить, и учтите ответ заказчика.'],
+ ['Проверить и принять версию','Проверьте размер заголовка по переписке. Исправьте ошибку в предложении и сделайте исправленную версию рабочей.'],
+ ['Оставить замечание','Вы заказчик. Посмотрите, какая версия доступна, и попросите дизайнера сделать заголовок крупнее. Проверьте результат отправки.']
+];
+const id=i=>'UC-0'+(i+1);
+const reports=[];
+let index=0, events=[], complete=false, started;
+const time=()=>new Date().toISOString();
+const action=(key,fn)=>{byId(key).onclick=fn};
+const record=text=>events.push(time()+' '+text);
+const button=(key,text)=>`<button id="${key}">${text}</button>`;
+const source=(key,title,text)=>`<details id="${key}"><summary>${title}</summary><p>${text}</p></details>`;
+const draft='<span class="tag">Предложение · На проверке</span>';
+const accepted='<span class="tag ok">Принято · Версия 1</span>';
+const display=html=>{activity.innerHTML=html};
+function inspect(keys,fn){
+ const seen=new Set();
+ for(const key of keys){
+  const node=byId(key);
+  node.ontoggle=()=>{
+   if(!node.open || seen.has(key)) return;
+   seen.add(key);
+   record('Открыт раздел «'+node.querySelector('summary').textContent+'»');
+   if(seen.size===keys.length) fn();
+  };
+ }
+}
+function finish(text){
+ if(complete) return;
+ complete=true;
+ record(text);
+ byId('progress').textContent='Результат получен. Отметьте, возникали ли вопросы.';
+ byId('next').textContent='Завершить задание';
+}
+function create(){
+ display(`<h2>Новый проект</h2><label>Название<input id="name" autocomplete="off"></label>
+ <div class="box">Учебная переписка<br>Заказчик · Сделайте фон синим.<br>Заказчик · Уберите рамку.</div>
+ <button class="secondary" id="insert">Вставить учебный текст</button>
+ <label>Сообщения<textarea id="chat" rows="3"></textarea></label>
+ ${button('preview','Предпросмотр')}<p role="alert" class="danger" id="notice"></p>
+ <div id="previewBox" hidden><div class="box" id="messages" style="white-space:pre-line"></div>${button('save','Сохранить проект')}</div>`);
+ const chat=byId('chat'), name=byId('name');
+ const hide=()=>{byId('previewBox').hidden=true};
+ name.oninput=chat.oninput=hide;
+ action('insert',()=>{chat.value='Заказчик: Сделайте фон синим.\nЗаказчик: Уберите рамку.';hide()});
+ action('preview',()=>{
+  const lines=chat.value.trim().split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  if(!name.value.trim()||!lines.length){byId('notice').textContent='Нужны название и текст.';return}
+  byId('notice').textContent='';
+  byId('messages').textContent=lines.map((s,i)=>(i+1)+'. '+s).join('\n');
+  byId('previewBox').hidden=false;
+  record('Открыт предпросмотр');
+ });
+ action('save',()=>{
+  if(!/весна/i.test(name.value)||!/синим[\s\S]*рамку/i.test(chat.value)){
+   byId('notice').textContent='Сверьте название и порядок учебных сообщений с заданием.';return;
+  }
+  const saved=byId('messages').textContent;
+  display('<span class="tag ok">Проект сохранён в макете</span><h2 id="project"></h2><div class="box" id="saved" style="white-space:pre-line"></div>');
+  byId('project').textContent=name.value.trim();
+  byId('saved').textContent=saved;
+  finish('Проект сохранён после предпросмотра');
+ });
+}
+function analyze(){
+ display('<h2>Весна · Переписка</h2><p>Два сообщения заказчика. Принятых версий пока нет.</p>'+button('analyze','Запустить анализ'));
+ action('analyze',()=>{
+  record('Запущен первичный анализ');
+  display(draft+'<h2>Две правки к баннеру</h2><p>1. Сделать фон синим</p>'+source('bg','Источник · М1','Заказчик · Сделайте фон синим.')+
+   '<p>2. Убрать рамку</p>'+source('frame','Источник · М2','Заказчик · Уберите рамку.')+'<small>Открытых вопросов нет. Список ещё не опубликован.</small>');
+  inspect(['bg'],()=>finish('Проверен источник цвета в черновике'));
+ });
+}
+function update(){
+ display(accepted+'<h2>Весна · Баннер</h2><p>Синий фон, убрать рамку, заголовок «Весна».</p><div class="box">Новые сообщения<br>М3 · Вместо синего давайте бежевый.<br>М4 · Рамку всё-таки оставляем.</div>'+button('compare','Добавить сообщения и сравнить'));
+ action('compare',()=>{
+  record('Обновление сопоставлено с версией 1');
+  display(draft+'<h2>Изменения к версии 1</h2><p>Замена · Бежевый фон</p>'+source('changed','История фона','М1 · Сделайте фон синим. → М3 · Вместо синего давайте бежевый.')+
+   '<p>Отмена · Убирать рамку больше не нужно</p>'+source('cancelled','История рамки','М2 · Уберите рамку. → М4 · Рамку всё-таки оставляем.')+
+   '<p>Без изменений · Заголовок «Весна»</p><small>Заказчику по-прежнему доступна версия 1.</small>');
+  inspect(['changed','cancelled'],()=>finish('Сверены замена и отмена. Принятая версия сохранена'));
+ });
+}
+function clarify(){
+ display(draft+'<h2>Что нужно уточнить</h2>'+source('conflict','Логотип · Два источника','М5 · Увеличьте логотип. М6 · Уменьшите логотип.')+
+  '<p>Какой размер логотипа нужен?</p><p class="meta">Критичный вопрос · До ответа размер не выбран.</p><div id="reply"></div>');
+ inspect(['conflict'],()=>{
+  byId('reply').innerHTML=button('question','Выбрать вопрос для переписки');
+  action('question',()=>{
+   record('Выбран вопрос о размере');
+   byId('reply').innerHTML='<div class="box">Ответ из учебной переписки<br>М7 · Согласовали ширину логотипа 48 мм.</div>'+button('resolve','Добавить ответ и обновить');
+   action('resolve',()=>{
+    display(draft+'<h2>Ширина логотипа — 48 мм</h2><p>Вопрос снят по сообщению М7. Открытых вопросов нет.</p>');
+    finish('Уточнение снято только после получения М7');
+   });
+  });
+ });
+}
+function approve(){
+ display(draft+'<h2>Весна · Проверка правок</h2>'+source('quote','Источник · М8','Заказчик · Заголовок сделайте 32 пт. Цвет подписи оставьте серым.')+
+  '<label>Заголовок, пт<input type="number" id="size" min="1" value="28"></label><p>Подпись · Серая</p>'+button('review','Проверить версию')+
+  '<div id="notice" role="alert" class="danger"></div>');
+ let read=false;
+ inspect(['quote'],()=>{read=true});
+ action('review',()=>{
+  if(!read||byId('size').valueAsNumber!==32){byId('notice').textContent='Сверьте размер с исходной репликой.';record('Потребовалась повторная сверка');return}
+  record('Размер исправлен с 28 до 32 пт');
+  display(draft+'<h2>Заголовок 32 пт · Подпись серая</h2><p>Источник · М8</p>'+button('accept','Принять рабочую версию'));
+  action('accept',()=>{
+   display('<span class="tag ok">Принято · Версия 2</span><h2>Заголовок 32 пт · Подпись серая</h2><p>Дизайнер · '+time()+' · М8</p>');
+   finish('Пакет явно принят дизайнером');
+  });
+ });
+}
+function feedback(){
+ display('<h2>Весна · Доступ заказчика</h2>'+button('open','Открыть проект'));
+ action('open',()=>{
+  record('Открыта принятая версия 2');
+  display('<span class="tag ok">Принято · Версия 2</span><h2>Заголовок 32 пт · Подпись серая</h2><label>Замечание к версии 2<textarea id="comment" maxlength="400"></textarea></label>'+button('send','Оставить замечание')+'<div role="alert" class="danger" id="notice"></div>');
+  action('send',()=>{
+   const value=byId('comment').value.trim();
+   if(!value){byId('notice').textContent='Введите текст замечания.';return}
+   display('<span class="tag ok">Замечание сохранено в макете</span><h2>Версия 2 · Заголовок 32 пт</h2><div class="box" id="sent"></div><p>Ожидает рассмотрения дизайнером. Рабочая версия не изменилась.</p>');
+   byId('sent').textContent=value;
+   finish('Замечание оставлено к версии 2 без изменения списка');
+  });
+ });
+}
+function showTask(){
+ complete=false;events=[];started=time();
+ byId('steps').innerHTML=cases.map((_,n)=>`<span class="${n===index?'current':n<index?'past':''}">${id(n)}</span>`).join('');
+ byId('title').textContent=cases[index][0];
+ byId('task').textContent=cases[index][1];
+ byId('description').replaceChildren(byId('flows').content.children[index].cloneNode(true));
+ panel.innerHTML=`<h2>${index===5?'Заказчик':'Дизайнер'} · ${index+1} из 6</h2>
+ <p id="progress" role="status">Выполните задание или укажите, где остановились.</p>
+ <label>Понадобились пояснения?<select id="help"><option value="">Выберите ответ</option><option>Нет</option><option>Да</option></select></label>
+ <label>Вопрос или затруднение<textarea id="notes" placeholder="Без имён и личных данных" maxlength="600"></textarea></label>
+ <p id="error" class="danger" role="alert"></p>
+ ${button('next','Остановить задание')}`;
+ [create,analyze,update,clarify,approve,feedback][index]();
+ action('next',()=>{
+  const help=byId('help').value, notes=byId('notes').value.trim();
+  if(!help||((!complete||help==='Да')&&!notes)){
+   byId('error').textContent='Выберите ответ. При остановке или вопросе заполните пояснение.';return;
+  }
+  reports.push({started,end:time(),events,help,notes,complete});
+  index++;
+  if(index<cases.length) showTask();else summary();
+ });
+ byId('title').focus();window.scrollTo(0,0);
+}
+function summary(){
+ byId('description').replaceChildren();
+ byId('steps').innerHTML='';
+ byId('title').textContent='Протокол проверки';
+ byId('task').textContent='Скачайте файл до закрытия страницы и передайте его организатору. Окончательный результат проверит Product.';
+ display('<h2>Действия в макете</h2><ol>'+reports.map((r,n)=>`<li>${id(n)} · ${r.complete?'Результат получен':'Остановка'} · Пояснения — ${r.help.toLowerCase()}</li>`).join('')+'</ol>');
+ panel.innerHTML='<h2>Сохранить ответы</h2><p>В файл войдут время, действия, ответы и пояснения. Учебная переписка и текст замечания не выгружаются.</p>'+button('export','Скачать протокол .md');
+ action('export',()=>{
+  const safe=s=>s.replace(/[\r\n]+/g,' ').replace(/[\[\]!*_`~|#\\]/g,c=>'\\'+c).replace(/[<>]/g,c=>c==='<'?'&lt;':'&gt;');
+  const content=['# Протокол проверки UC · Макет 1.0','Время UTC. Код участника, независимость, версию материалов и итог фиксирует организатор.'];
+  reports.forEach((r,n)=>content.push('## '+id(n)+' · '+cases[n][0],r.started+' — '+r.end,'Результат в макете — '+(r.complete?'получен':'остановка'),'Понадобились пояснения — '+r.help,'Комментарий — '+safe(r.notes||'нет'),r.events.map(e=>'- '+e).join('\n')));
+  const url=URL.createObjectURL(new Blob([content.join('\n\n')+'\n'],{type:'text/markdown;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='UC-'+reports[0].started.replace(/[:.]/g,'-')+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ });
+ byId('title').focus();window.scrollTo(0,0);
+}
+action('start',showTask);
+</script>
+</html>
