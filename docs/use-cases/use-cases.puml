@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+
+actor "Дизайнер" as Designer
+actor "Заказчик" as Client
+
+rectangle "AI-система актуализации клиентских правок" {
+  usecase "UC-01. Создать проект и\nдобавить переписку" as UC01
+  usecase "UC-02. Получить первый\nчек-лист правок" as UC02
+  usecase "UC-03. Актуализировать требования\nпосле новых сообщений" as UC03
+  usecase "UC-04. Разобраться с противоречиями\nи недостающими данными" as UC04
+  usecase "UC-05. Проверить и принять\nрабочую версию" as UC05
+  usecase "UC-06. Ознакомиться с актуальными\nправками и оставить замечание" as UC06
+}
+
+Designer -- UC01
+Designer -- UC02
+Designer -- UC03
+Designer -- UC04
+Designer -- UC05
+Client -- UC06
+
+note right of UC03
+  Основной риск продукта:
+  замена / отмена / сохранение истории
+end note
+
+@enduml

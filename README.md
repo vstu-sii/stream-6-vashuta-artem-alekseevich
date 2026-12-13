@@ -325,6 +325,12 @@ lab1-delivery-initiation
 Lab1: Delivery — Initiation Deliverables
 ```
 
+## Проектирование (ЛР2): документы Product
+
+- [Use cases и диаграмма](docs/use-cases/README.md)
+- [Roadmap и границы MVP](docs/roadmap.md)
+- [Инструкция команде по ролям](docs/product/team-handoff.md)
+- [Product-проверка архитектурных ADR](docs/product/adr-review-lab2.md)
 
 ## ЛР1 — AI Engineer
 
