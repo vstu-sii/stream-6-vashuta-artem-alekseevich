@@ -1,0 +1,32 @@
+{
+  "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+  "reviewed_at": "2026-12-08",
+  "review_method": "Explicit comparison with fixed reference; one-to-one matching; no model re-runs; source validation by code",
+  "response_sha256": "72d05fd830ddb952c97b026eb7af91dd703c80af7d4a58386d8491578059d6be",
+  "matches": [
+    {
+      "pred_key": "services_block_position",
+      "gold_key": "services"
+    },
+    {
+      "pred_key": "mobile_text_overflow",
+      "gold_key": "mobile_text"
+    },
+    {
+      "pred_key": "contacts_email",
+      "gold_key": "email_contacts"
+    },
+    {
+      "pred_key": "mobile_heading_lines",
+      "gold_key": "mobile_heading"
+    },
+    {
+      "pred_key": "footer_email",
+      "gold_key": "email_footer"
+    }
+  ],
+  "clarification_matches": [],
+  "summary_supported": true,
+  "history_correct": true,
+  "notes": "Пять active и история добавлений правильные. Два вопроса не входят в эталон. Утверждение об отсутствии данных о совпадении текста и заголовка не добавляет факта о макете."
+}

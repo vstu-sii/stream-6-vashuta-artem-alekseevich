@@ -1,0 +1,20 @@
+{
+  "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+  "reviewed_at": "2026-12-08",
+  "review_method": "Explicit comparison with fixed reference; one-to-one matching; no model re-runs; source validation by code",
+  "response_sha256": "64f51995826181cbb97de3ac072fb620bc0b7cf4c94963f7754aaf7c34f41eb1",
+  "matches": [
+    {
+      "pred_key": "reviews_block_remove",
+      "gold_key": "reviews"
+    },
+    {
+      "pred_key": "first_screen_heading",
+      "gold_key": "headline"
+    }
+  ],
+  "clarification_matches": [],
+  "summary_supported": true,
+  "history_correct": true,
+  "notes": "Состав и состояния соответствуют эталону."
+}

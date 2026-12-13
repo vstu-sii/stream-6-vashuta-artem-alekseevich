@@ -1,0 +1,34 @@
+{
+  "captured_on": "2026-12-08",
+  "branch": "main",
+  "files": [
+    {
+      "path": "work/team-snapshot-20261208/glossary.md",
+      "sha256": "48dbf3b9d40c1e839cbabf75649973f519d774dca2798e04dafd5b8738830407"
+    },
+    {
+      "path": "work/team-snapshot-20261208/hypotheses.md",
+      "sha256": "6d13dd32a0a91653835fdd45272cecc90f1a3f59878a9f4227c96cae330bc4ad"
+    },
+    {
+      "path": "work/team-snapshot-20261208/insights.md",
+      "sha256": "c3582ac984efeea5abbcaf926a0e41262df62bb9a48aa80e8062b8f749ebe1fa"
+    },
+    {
+      "path": "work/team-snapshot-20261208/prd.md",
+      "sha256": "a2d9d81637831e9d6d0718c298f84157b4dcf63dff89dd187745522c416f0e52"
+    },
+    {
+      "path": "work/team-snapshot-20261208/quality/dod-draft.md",
+      "sha256": "a77c37b645d0a8edf9d3d6c4acc42826e2fcb675f61645bb4f7ed6ab7bdeff88"
+    },
+    {
+      "path": "work/team-snapshot-20261208/quality/golden-dataset-plan.md",
+      "sha256": "515436fdef54d9cbf4a5457c6a3666c7d229d45972d5311e89be080979657996"
+    },
+    {
+      "path": "work/team-snapshot-20261208/quality/success-criteria.md",
+      "sha256": "8247e125f7ab8ff12c1fa5e4eb64a9bd777eaf26fb28b43f5481651eb2b36cdd"
+    }
+  ]
+}

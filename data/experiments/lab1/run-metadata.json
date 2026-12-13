@@ -1,0 +1,216 @@
+{
+  "collection_status": "complete",
+  "model_label": "GPT-6.2",
+  "interface": "ChatGPT",
+  "collected_at": "2026-12-08T12:42:06.954000+03:00",
+  "operator": "Codex (browser automation)",
+  "notes": "Каждый исходный текст вставлен целиком в отдельный временный чат без персонализации. В отправленных сообщениях интерфейс отобразил исходный текст без завершающего перевода строки. Сохранён полный видимый текст первого завершённого ответа. URL временных чатов зафиксированы во время прогона. Токены и серверная задержка недоступны.",
+  "per_run_metadata": {
+    "P0_GD-001_b1": {
+      "chat_url": "https://chatgpt.com/c/6b17cec0-91f8-83ed-adcf-f65bacf48cdb?temporary-chat=true",
+      "submitted_at": "2026-12-08T12:32:57.245000+03:00",
+      "captured_at": "2026-12-08T12:33:30.050000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P0_GD-003_b1": {
+      "submitted_at": "2026-12-08T12:35:40.427000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17cf6d-d8a8-83eb-a24f-e2cb6ee2c14a?temporary-chat=true",
+      "captured_at": "2026-12-08T12:35:55.560000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P0_GD-003_b2": {
+      "submitted_at": "2026-12-08T12:36:35.462000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17cfa4-c9e4-83eb-8a1c-4ff948d20fc3?temporary-chat=true",
+      "captured_at": "2026-12-08T12:36:52.839000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P0_GD-004_b1": {
+      "submitted_at": "2026-12-08T12:36:37.038000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17cfa6-742c-83eb-b85c-1723ff838498?temporary-chat=true",
+      "captured_at": "2026-12-08T12:36:53.242000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P0_GD-004_b2": {
+      "submitted_at": "2026-12-08T12:36:39.210000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17cfa8-92d8-83ed-9ef3-31da84844064?temporary-chat=true",
+      "captured_at": "2026-12-08T12:36:53.618000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P0_GD-006_b1": {
+      "submitted_at": "2026-12-08T12:37:08.190000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17cfc6-0170-83eb-9930-d8426adfd41c?temporary-chat=true",
+      "captured_at": "2026-12-08T12:37:26.897000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P0_GD-011_b1": {
+      "submitted_at": "2026-12-08T12:37:15.376000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17cfcd-1ce8-83ed-8d47-313ad7bca0bf?temporary-chat=true",
+      "captured_at": "2026-12-08T12:37:54.658000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P0_GD-011_b2": {
+      "submitted_at": "2026-12-08T12:37:23.416000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17cfd4-2ce0-83eb-b599-e56c159623bb?temporary-chat=true",
+      "captured_at": "2026-12-08T12:37:47.885000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P0_GD-012_b1": {
+      "submitted_at": "2026-12-08T12:38:08.690000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17d002-4148-83ea-8cde-25fd2525858a?temporary-chat=true",
+      "captured_at": "2026-12-08T12:38:29.677000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P0_GD-012_b2": {
+      "submitted_at": "2026-12-08T12:38:17.606000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17d00a-7dcc-83ed-a3b3-15500c60d77d?temporary-chat=true",
+      "captured_at": "2026-12-08T12:38:33.870000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P1_GD-001_b1": {
+      "submitted_at": "2026-12-08T12:38:27.248000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17d014-14b0-83eb-8719-0ebf97228535?temporary-chat=true",
+      "captured_at": "2026-12-08T12:38:41.143000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P1_GD-003_b1": {
+      "submitted_at": "2026-12-08T12:38:52.989000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17d02e-71c0-83ed-9b00-cb703965dfee?temporary-chat=true",
+      "captured_at": "2026-12-08T12:39:09.768000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P1_GD-003_b2": {
+      "submitted_at": "2026-12-08T12:38:59.876000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17d034-9900-83eb-a9f5-316799c8e7db?temporary-chat=true",
+      "captured_at": "2026-12-08T12:39:10.208000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P1_GD-004_b1": {
+      "submitted_at": "2026-12-08T12:39:07.964000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17d03e-5d2c-83ea-93d5-34d0aed2d7c2?temporary-chat=true",
+      "captured_at": "2026-12-08T12:39:14.487000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P1_GD-004_b2": {
+      "submitted_at": "2026-12-08T12:39:26.237000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17d04f-a558-83ea-8d85-a5d2b412fd32?temporary-chat=true",
+      "captured_at": "2026-12-08T12:39:45.023000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P1_GD-006_b1": {
+      "submitted_at": "2026-12-08T12:39:32.881000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17d055-f630-83ed-a021-59d963f9e4e0?temporary-chat=true",
+      "captured_at": "2026-12-08T12:39:47.165000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P1_GD-011_b1": {
+      "submitted_at": "2026-12-08T12:39:41.630000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17d05e-807c-83ed-8b31-40a785894b49?temporary-chat=true",
+      "captured_at": "2026-12-08T12:40:43.242000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P1_GD-011_b2": {
+      "submitted_at": "2026-12-08T12:40:17.886000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17d084-7e50-83eb-8832-40c310295c1d?temporary-chat=true",
+      "captured_at": "2026-12-08T12:41:01.217000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P1_GD-012_b1": {
+      "submitted_at": "2026-12-08T12:40:25.188000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17d08d-ea18-83eb-bc8b-6cf669835015?temporary-chat=true",
+      "captured_at": "2026-12-08T12:40:42.652000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    },
+    "P1_GD-012_b2": {
+      "submitted_at": "2026-12-08T12:40:58.999000+03:00",
+      "model_label": "GPT-6.2",
+      "reasoning_effort": "Medium",
+      "chat_mode": "temporary_unpersonalized",
+      "capture_method": "chatgpt_rendered_text",
+      "chat_url": "https://chatgpt.com/c/6b17d0ad-2de4-83eb-a0c7-5f2e8f6fe351?temporary-chat=true",
+      "captured_at": "2026-12-08T12:42:06.954000+03:00",
+      "displayed_prompt_matches_except_terminal_newline": true
+    }
+  },
+  "settings": {
+    "reasoning_effort": "Medium",
+    "chat_mode": "temporary_unpersonalized",
+    "web_search_requested": false,
+    "timezone": "Europe/Volgograd"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+  "reviewed_at": "2026-12-08",
+  "review_method": "Explicit comparison with fixed reference; one-to-one matching; no model re-runs; source validation by code",
+  "response_sha256": "2995e60f54afdf3521c62763f7f43aa12d4d9965806d1794aed4333465f12143",
+  "matches": [
+    {
+      "pred_key": "visual_style",
+      "gold_key": "style"
+    }
+  ],
+  "clarification_matches": [
+    {
+      "pred_index": 4,
+      "gold_index": 0
+    },
+    {
+      "pred_index": 6,
+      "gold_index": 3
+    }
+  ],
+  "summary_supported": true,
+  "history_correct": false,
+  "notes": "Эталонный contents объединяет логотип, название, вес и состав; ответ разделил их на четыре пункта. Ни один отдельный пункт не покрывает contents целиком при заранее заданном one-to-one. Все четыре компонента присутствуют, поэтому это чувствительность к разбиению, не утверждение о потере содержания. bag_design и bag_format дополнительно отсутствуют в эталонном списке. Вопрос 4 покрывает размеры, 6 — смысл солидно; один вопрос не сопоставляется одновременно со style и референсами. Расположение информации не выяснено."
+}

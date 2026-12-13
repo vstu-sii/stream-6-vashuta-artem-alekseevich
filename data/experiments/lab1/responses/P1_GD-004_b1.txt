@@ -1,0 +1,26 @@
+{
+  "summary": "Заказчик установил требование к цвету фона баннера: синий. Выполнение требования не подтверждено.",
+  "items": [
+    {
+      "key": "banner_background_color",
+      "kind": "requirement",
+      "element": "Фон баннера",
+      "action": "Сделать фон синим",
+      "state": "active",
+      "sources": [
+        {
+          "message_id": "m1",
+          "quote": "Фон баннера сделайте синим"
+        }
+      ]
+    }
+  ],
+  "clarifications": [],
+  "changes": {
+    "added": [
+      "banner_background_color"
+    ],
+    "changed": [],
+    "cancelled": []
+  }
+}

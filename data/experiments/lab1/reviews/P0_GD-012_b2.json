@@ -1,0 +1,32 @@
+{
+  "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+  "reviewed_at": "2026-12-08",
+  "review_method": "Explicit comparison with fixed reference; one-to-one matching; no model re-runs; source validation by code",
+  "response_sha256": "fa6b07571b7b73a357a3cb1816bcb2519c74f2e6e000dd733994d774cf12f98d",
+  "matches": [
+    {
+      "pred_key": "services_block_position",
+      "gold_key": "services"
+    },
+    {
+      "pred_key": "mobile_text_overflow",
+      "gold_key": "mobile_text"
+    },
+    {
+      "pred_key": "contacts_email",
+      "gold_key": "email_contacts"
+    },
+    {
+      "pred_key": "mobile_heading_length",
+      "gold_key": "mobile_heading"
+    },
+    {
+      "pred_key": "footer_email",
+      "gold_key": "email_footer"
+    }
+  ],
+  "clarification_matches": [],
+  "summary_supported": true,
+  "history_correct": true,
+  "notes": "Пять правок сохранены; mobile_text всё ещё неверно needs_clarification. Два вопроса отсутствуют в эталоне. Неоднозначность совпадения блока и заголовка допустимо обсуждать, но по фиксированному набору это лишний вопрос."
+}

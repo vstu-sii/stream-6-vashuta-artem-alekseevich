@@ -1,0 +1,20 @@
+{
+  "reviewer": "Codex: AI-assisted semantic review (not independent human adjudication)",
+  "reviewed_at": "2026-12-08",
+  "review_method": "Explicit comparison with fixed reference; one-to-one matching; no model re-runs; source validation by code",
+  "response_sha256": "9114d1be18e7da7a0bcd02b22a13ee871754bea6d36859ba5960762b3f350972",
+  "matches": [
+    {
+      "pred_key": "banner_background_color",
+      "gold_key": "background"
+    },
+    {
+      "pred_key": "price_font_weight",
+      "gold_key": "price_font"
+    }
+  ],
+  "clarification_matches": [],
+  "summary_supported": true,
+  "history_correct": true,
+  "notes": "Оба состояния и изменения правильные; дополнительный вопрос о сайте/цвете отсутствует в эталоне. Kind фона расходится с эталоном."
+}

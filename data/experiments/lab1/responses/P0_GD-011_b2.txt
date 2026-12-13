@@ -1,0 +1,153 @@
+{
+  "summary": "Необходимо разработать солидный дизайн мешка для продукции с логотипом, названием, весом 25 кг и составом. Заказчик указал размер 50 на 80, но не уточнил единицы измерения. Примеры оформления обещал прислать позже.",
+  "items": [
+    {
+      "key": "bag_design",
+      "kind": "requirement",
+      "element": "Мешок",
+      "action": "Разработать дизайн мешка для продукции",
+      "state": "active",
+      "sources": [
+        {"message_id": "m1", "quote": "Нужен дизайн мешка для нашей продукции."}
+      ]
+    },
+    {
+      "key": "logo",
+      "kind": "requirement",
+      "element": "Логотип",
+      "action": "Разместить логотип заказчика на мешке",
+      "state": "active",
+      "sources": [
+        {"message_id": "m1", "quote": "На мешке должны быть логотип, название, вес 25 кг и состав"}
+      ]
+    },
+    {
+      "key": "product_name",
+      "kind": "requirement",
+      "element": "Название продукции",
+      "action": "Разместить название продукции",
+      "state": "needs_clarification",
+      "sources": [
+        {"message_id": "m1", "quote": "На мешке должны быть логотип, название, вес 25 кг и состав"}
+      ]
+    },
+    {
+      "key": "weight",
+      "kind": "requirement",
+      "element": "Вес",
+      "action": "Указать вес 25 кг",
+      "state": "active",
+      "sources": [
+        {"message_id": "m1", "quote": "вес 25 кг"}
+      ]
+    },
+    {
+      "key": "composition",
+      "kind": "requirement",
+      "element": "Состав",
+      "action": "Разместить состав продукции",
+      "state": "needs_clarification",
+      "sources": [
+        {"message_id": "m1", "quote": "и состав"}
+      ]
+    },
+    {
+      "key": "bag_format",
+      "kind": "requirement",
+      "element": "Формат мешка",
+      "action": "Разработать дизайн для стандартного мешка размером 50 на 80. Уточнить единицы измерения",
+      "state": "needs_clarification",
+      "sources": [
+        {"message_id": "m2", "quote": "Мешок стандартный, как у всех"},
+        {"message_id": "m4", "quote": "Подскажите точные размеры мешка"},
+        {"message_id": "m5", "quote": "Размер 50 на 80"}
+      ]
+    },
+    {
+      "key": "visual_style",
+      "kind": "requirement",
+      "element": "Визуальный стиль",
+      "action": "Создать солидное визуальное оформление. Конкретное стилистическое направление требует уточнения",
+      "state": "needs_clarification",
+      "sources": [
+        {"message_id": "m3", "quote": "Сделайте, чтобы смотрелось солидно"}
+      ]
+    },
+    {
+      "key": "design_references",
+      "kind": "requirement",
+      "element": "Референсы",
+      "action": "Получить от заказчика примеры понравившегося оформления",
+      "state": "needs_clarification",
+      "sources": [
+        {"message_id": "m4", "quote": "пришлите примеры, которые вам нравятся"},
+        {"message_id": "m6", "quote": "Примеры пришлю позже"}
+      ]
+    }
+  ],
+  "clarifications": [
+    {
+      "question": "Можете прислать исходный файл логотипа, желательно в векторном формате?",
+      "kind": "missing_info",
+      "related_keys": ["logo"],
+      "sources": [
+        {"message_id": "m1", "quote": "На мешке должны быть логотип, название, вес 25 кг и состав"}
+      ]
+    },
+    {
+      "question": "Какое точное название продукции необходимо разместить на мешке?",
+      "kind": "missing_info",
+      "related_keys": ["product_name"],
+      "sources": [
+        {"message_id": "m1", "quote": "На мешке должны быть логотип, название, вес 25 кг и состав"}
+      ]
+    },
+    {
+      "question": "Какой точный текст состава необходимо разместить на мешке?",
+      "kind": "missing_info",
+      "related_keys": ["composition"],
+      "sources": [
+        {"message_id": "m1", "quote": "и состав"}
+      ]
+    },
+    {
+      "question": "Правильно ли понимать размер мешка как 50 см в ширину и 80 см в высоту?",
+      "kind": "ambiguity",
+      "related_keys": ["bag_format"],
+      "sources": [
+        {"message_id": "m5", "quote": "Размер 50 на 80"}
+      ]
+    },
+    {
+      "question": "Есть ли технический шаблон мешка от производителя с обозначением печатной области, швов и ограничений печати?",
+      "kind": "missing_info",
+      "related_keys": ["bag_format"],
+      "sources": [
+        {"message_id": "m2", "quote": "Мешок стандартный, как у всех"},
+        {"message_id": "m5", "quote": "Размер 50 на 80"}
+      ]
+    },
+    {
+      "question": "Что подразумевается под солидным оформлением: строгий минимализм, премиальный или другой визуальный стиль?",
+      "kind": "ambiguity",
+      "related_keys": ["visual_style"],
+      "sources": [
+        {"message_id": "m3", "quote": "Сделайте, чтобы смотрелось солидно"}
+      ]
+    },
+    {
+      "question": "Когда сможете прислать примеры понравившегося дизайна?",
+      "kind": "missing_info",
+      "related_keys": ["design_references", "visual_style"],
+      "sources": [
+        {"message_id": "m4", "quote": "пришлите примеры, которые вам нравятся"},
+        {"message_id": "m6", "quote": "Примеры пришлю позже"}
+      ]
+    }
+  ],
+  "changes": {
+    "added": ["design_references"],
+    "changed": ["bag_format"],
+    "cancelled": []
+  }
+}
