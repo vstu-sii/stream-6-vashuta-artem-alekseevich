@@ -1,0 +1,104 @@
+{
+  "method": "Rendered ChatGPT answer text. Key/status sets, delta keys, question count, quote substrings. Human review pending.",
+  "checks": [
+    {
+      "file": "P1_S1.1.txt",
+      "flags": []
+    },
+    {
+      "file": "P2_S1.1.txt",
+      "flags": []
+    },
+    {
+      "file": "P1_S1.2.txt",
+      "flags": []
+    },
+    {
+      "file": "P2_S1.2.txt",
+      "flags": []
+    },
+    {
+      "file": "P1_S2.1.txt",
+      "flags": []
+    },
+    {
+      "file": "P2_S2.1.txt",
+      "flags": []
+    },
+    {
+      "file": "P1_S2.2.txt",
+      "flags": []
+    },
+    {
+      "file": "P2_S2.2.txt",
+      "flags": []
+    },
+    {
+      "file": "P1_S3.1.txt",
+      "flags": []
+    },
+    {
+      "file": "P2_S3.1.txt",
+      "flags": []
+    },
+    {
+      "file": "P1_S3.2.txt",
+      "flags": []
+    },
+    {
+      "file": "P2_S3.2.txt",
+      "flags": []
+    },
+    {
+      "file": "P1_S4.1.txt",
+      "flags": []
+    },
+    {
+      "file": "P2_S4.1.txt",
+      "flags": []
+    },
+    {
+      "file": "P1_S4.2.txt",
+      "flags": [
+        "Состав или статус",
+        "События"
+      ]
+    },
+    {
+      "file": "P2_S4.2.txt",
+      "flags": []
+    },
+    {
+      "file": "P1_S5.1.txt",
+      "flags": []
+    },
+    {
+      "file": "P2_S5.1.txt",
+      "flags": []
+    },
+    {
+      "file": "P1_S5.2.txt",
+      "flags": []
+    },
+    {
+      "file": "P2_S5.2.txt",
+      "flags": []
+    },
+    {
+      "file": "P1_S6.1.txt",
+      "flags": []
+    },
+    {
+      "file": "P2_S6.1.txt",
+      "flags": []
+    },
+    {
+      "file": "P1_S6.2.txt",
+      "flags": []
+    },
+    {
+      "file": "P2_S6.2.txt",
+      "flags": []
+    }
+  ]
+}

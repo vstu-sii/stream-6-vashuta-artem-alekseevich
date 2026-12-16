@@ -1,0 +1,264 @@
+{
+  "counts": {
+    "P1": {
+      "schema": 12,
+      "ids": 12,
+      "states": 11,
+      "changes": 11,
+      "questions": 12,
+      "sources": 12,
+      "all": 11
+    },
+    "P2": {
+      "schema": 12,
+      "ids": 12,
+      "states": 12,
+      "changes": 12,
+      "questions": 12,
+      "sources": 12,
+      "all": 12
+    }
+  },
+  "runs": {
+    "P1_S1.1": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "a9bedc25cf33f4c5552438d135c1c3c26bb406afc36d8d438f020640524c3ebe"
+    },
+    "P2_S1.1": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "975bdb1b586257e16d1d05e464d623a5b8ba4da08215a7f0bf3d9628edf21a53"
+    },
+    "P2_S1.2": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "faeb19842f779313f5b53b0da232dbae46a1a3112c1548f265702fcd7c5ad533"
+    },
+    "P1_S1.2": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "22c4df91653c3b52fcd4f4d759ba48d02657ef1be5ed04021d5b10caad6c7dc4"
+    },
+    "P1_S2.1": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "7dfdc1d67e12d6ff98e73ab4f422c4958afdc821fa9da410e3305fe26de32980"
+    },
+    "P2_S2.1": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "b7312d2da859c6a7db7dd4859a41330817395752f0adb38153b61f9753e5b998"
+    },
+    "P2_S2.2": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "d15706dc8765941f04da830ac2bc74704e679136f0fe99ae7948bf5695a93c5a"
+    },
+    "P1_S2.2": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "8d14c89a0705336cd6fd6e6ae8fc2f17d504cf0f7421f3c1aaf2bd0e7b121d8f"
+    },
+    "P1_S3.1": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "b0e8bc919a3547dda750e95bfa8fb4e1ac0f525946e91de67aa641da17fe0166"
+    },
+    "P2_S3.1": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "0c087144121778116d20895eb24a58106e369d32287a5df3720ad55796e9a038"
+    },
+    "P2_S3.2": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "b192a181c3c2d44a8bf1a9f89dca45740e0a675379e5072100d0e66820e53db1"
+    },
+    "P1_S3.2": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "b51051b914a53c09b785f4be3183a57b8173698af8add39bce24b55cae37335f"
+    },
+    "P1_S4.1": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "888278d74725b4eb723961fadc4d3975394eff616488cdec3ea129d68ee9c156"
+    },
+    "P2_S4.1": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "016e2a9005442b339ebed7f68bc7c3578e764d28324c0b377fcab8cd0ed497a2"
+    },
+    "P2_S4.2": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "4966e158e6555b7bdfa8f6fc341ef2bb14c677abb9622483245fd08f90a1cbfa"
+    },
+    "P1_S4.2": {
+      "schema": true,
+      "ids": true,
+      "states": false,
+      "changes": false,
+      "questions": true,
+      "sources": true,
+      "all": false,
+      "sha256": "5edeb0050d412f1bcb7c8fa2d2c1c64e2f62aa1ef7bda65e9b1bb908d86a2ee0"
+    },
+    "P1_S5.1": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "a2f0ca2a8ccd41d985787a86f636d328215c6c5cfefcb51bf87eb00ae5f98505"
+    },
+    "P2_S5.1": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "cc206810db87f52d7549ed8c08d444f2d8600efc3fa01ec61bd56545ec2663ae"
+    },
+    "P2_S5.2": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "2fedb1286670612ddb240e589d7869ed6baacefe8462e68df005a2606fa7671a"
+    },
+    "P1_S5.2": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "b01d5d0d293fb6f31fb741ed475493b43063aaf41fd764947bb324730465e213"
+    },
+    "P1_S6.1": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "954af128379cf800a7ded08859699a1b38505d4f6fd8217e46554b0f9825ebc4"
+    },
+    "P2_S6.1": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "d7541689e3991dffb85b2d5a946cdecb01910a83568ca0cbd96a71277f3898d4"
+    },
+    "P2_S6.2": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "206e7bd30dcb31a78e6e47e71a2340bf1817f171678349dff9c2272f42d41370"
+    },
+    "P1_S6.2": {
+      "schema": true,
+      "ids": true,
+      "states": true,
+      "changes": true,
+      "questions": true,
+      "sources": true,
+      "all": true,
+      "sha256": "8bac6b4a6672c97665d6cc8d08f1708e49313a1653525ac63c1fb75c49709534"
+    }
+  }
+}

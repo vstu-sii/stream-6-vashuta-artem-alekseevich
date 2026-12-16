@@ -1,0 +1,647 @@
+openapi: 3.1.0
+info:
+  title: Правки дизайнера · проект контракта ЛР2
+  version: 0.2.0
+security:
+- session: []
+paths:
+  /projects/{project_id}/analyses/{batch_id}:
+    parameters:
+    - name: project_id
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: ^P[0-9]+$
+    - name: batch_id
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: ^[A-Za-z0-9_-]{1,80}$
+    post:
+      operationId: analyze
+      summary: Проверить снимок по БД и сохранить черновик P2
+      responses:
+        '200':
+          description: Успешно, включая точный повтор
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proposal'
+              example:
+                project_id: P02
+                batch_id: B1
+                base_version: 1
+                draft:
+                  summary: Верхний отступ на десктопе меняется с 20 на 28 px.
+                  items:
+                  - key: R31
+                    kind: edit
+                    element: Заголовок каталога
+                    action: Задать верхний отступ 28 px только на десктопе.
+                    state: changed
+                    sources:
+                    - message_id: M1
+                      quote: У заголовка каталога сделайте отступ 20 px.
+                    - message_id: M3
+                      quote: У того же заголовка каталога вместо 20 поставьте 28 px.
+                  - key: R32
+                    kind: edit
+                    element: Фильтр
+                    action: Установить название «В наличии».
+                    state: active
+                    sources:
+                    - message_id: M2
+                      quote: Назовите фильтр «В наличии».
+                  clarifications: []
+                  changes:
+                    added: []
+                    changed:
+                    - R31
+                    cancelled: []
+                proposals:
+                - key: R31
+                  proposal_id: 81
+        '401':
+          description: Нужна сессия
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: unauthorized
+                detail: Нужна сессия
+        '403':
+          description: Требуется роль дизайнера проекта
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: forbidden
+                detail: Требуется роль дизайнера проекта
+        '404':
+          description: Проект или пачка не найдены
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: not_found
+                detail: Проект или пачка не найдены
+        '409':
+          description: Устарела версия или изменилось содержимое повтора
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: conflict
+                detail: Устарела версия или изменилось содержимое повтора
+        '422':
+          description: Проверьте структуру, источники и принадлежность пунктов
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: invalid_input
+                detail: Проверьте структуру, источники и принадлежность пунктов
+        '413':
+          description: История превышает бюджет
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: context_limit
+                detail: История превышает бюджет
+        '502':
+          description: Ошибка провайдера, формата или цитат модели
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: invalid_output
+                detail: Ошибка провайдера, формата или цитат модели
+        '504':
+          description: Истекло время обработки
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: timeout
+                detail: Истекло время обработки
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Input'
+            example:
+              project_id: P02
+              batch_id: B1
+              base_version: 1
+              messages:
+              - message_id: M1
+                batch_id: B0
+                author: Заказчик
+                text: У заголовка каталога сделайте отступ 20 px.
+              - message_id: M2
+                batch_id: B0
+                author: Заказчик
+                text: Назовите фильтр «В наличии».
+              - message_id: M3
+                batch_id: B1
+                author: Заказчик
+                text: У того же заголовка каталога вместо 20 поставьте 28 px.
+              confirmed:
+                items:
+                - key: R31
+                  kind: edit
+                  element: Заголовок каталога
+                  action: Задать верхний отступ 20 px только на десктопе.
+                  state: active
+                  sources:
+                  - message_id: M1
+                    quote: У заголовка каталога сделайте отступ 20 px.
+                - key: R32
+                  kind: edit
+                  element: Фильтр
+                  action: Установить название «В наличии».
+                  state: active
+                  sources:
+                  - message_id: M2
+                    quote: Назовите фильтр «В наличии».
+                clarifications: []
+      description: ID пути и тела совпадают. FastAPI сверяет снимок с серверной историей. Для того же проекта и
+        пачки с тем же хешем вернуть исходный ответ до проверки версии. Иное тело под тем же ключом даёт 409. При
+        пустой дельте proposals пуст.
+    get:
+      operationId: getProposal
+      summary: Открыть сохранённый черновик без повторного вызова
+      responses:
+        '200':
+          description: Успешно, включая точный повтор
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proposal'
+              example:
+                project_id: P02
+                batch_id: B1
+                base_version: 1
+                draft:
+                  summary: Верхний отступ на десктопе меняется с 20 на 28 px.
+                  items:
+                  - key: R31
+                    kind: edit
+                    element: Заголовок каталога
+                    action: Задать верхний отступ 28 px только на десктопе.
+                    state: changed
+                    sources:
+                    - message_id: M1
+                      quote: У заголовка каталога сделайте отступ 20 px.
+                    - message_id: M3
+                      quote: У того же заголовка каталога вместо 20 поставьте 28 px.
+                  - key: R32
+                    kind: edit
+                    element: Фильтр
+                    action: Установить название «В наличии».
+                    state: active
+                    sources:
+                    - message_id: M2
+                      quote: Назовите фильтр «В наличии».
+                  clarifications: []
+                  changes:
+                    added: []
+                    changed:
+                    - R31
+                    cancelled: []
+                proposals:
+                - key: R31
+                  proposal_id: 81
+        '401':
+          description: Нужна сессия
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: unauthorized
+                detail: Нужна сессия
+        '403':
+          description: Требуется роль дизайнера проекта
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: forbidden
+                detail: Требуется роль дизайнера проекта
+        '404':
+          description: Проект или пачка не найдены
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: not_found
+                detail: Проект или пачка не найдены
+  /projects/{project_id}/analyses/{batch_id}/confirmations:
+    parameters:
+    - name: project_id
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: ^P[0-9]+$
+    - name: batch_id
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: ^[A-Za-z0-9_-]{1,80}$
+    post:
+      operationId: confirm
+      summary: Атомарно принять выбранные предложения один раз
+      responses:
+        '200':
+          description: Успешно, включая точный повтор
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+              example:
+                version: 2
+                key_map: {}
+        '401':
+          description: Нужна сессия
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: unauthorized
+                detail: Нужна сессия
+        '403':
+          description: Требуется роль дизайнера проекта
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: forbidden
+                detail: Требуется роль дизайнера проекта
+        '404':
+          description: Проект или пачка не найдены
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: not_found
+                detail: Проект или пачка не найдены
+        '409':
+          description: Устарела версия или изменилось содержимое повтора
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: conflict
+                detail: Устарела версия или изменилось содержимое повтора
+        '422':
+          description: Проверьте структуру, источники и принадлежность пунктов
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: invalid_input
+                detail: Проверьте структуру, источники и принадлежность пунктов
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Approval'
+            example:
+              base_version: 1
+              proposal_ids:
+              - 81
+      description: Повтор того же выбора тем же автором возвращает сохранённый номер. Другой выбор после принятия
+        даёт 409. Только здесь временные ключи получают постоянные номера в key_map. Пустой выбор даёт 422.
+components:
+  securitySchemes:
+    session:
+      type: http
+      scheme: bearer
+  schemas:
+    Source:
+      type: object
+      additionalProperties: false
+      required:
+      - message_id
+      - quote
+      properties:
+        message_id:
+          type: string
+          pattern: ^M[0-9]+$
+        quote:
+          type: string
+          minLength: 1
+    Item:
+      type: object
+      additionalProperties: false
+      required:
+      - key
+      - kind
+      - element
+      - action
+      - state
+      - sources
+      properties:
+        key:
+          type: string
+          minLength: 1
+        kind:
+          type: string
+          enum:
+          - requirement
+          - edit
+        element:
+          type: string
+          minLength: 1
+        action:
+          type: string
+          minLength: 1
+        state:
+          type: string
+          enum:
+          - active
+          - changed
+          - cancelled
+          - needs_clarification
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/Source'
+          minItems: 1
+    Question:
+      type: object
+      additionalProperties: false
+      required:
+      - question
+      - kind
+      - related_keys
+      - sources
+      properties:
+        question:
+          type: string
+          minLength: 1
+        kind:
+          type: string
+          enum:
+          - missing_info
+          - ambiguity
+        related_keys:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/Source'
+          minItems: 1
+    Draft:
+      type: object
+      additionalProperties: false
+      required:
+      - summary
+      - items
+      - clarifications
+      - changes
+      properties:
+        summary:
+          type: string
+          minLength: 1
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Item'
+          minItems: 0
+        clarifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/Question'
+          minItems: 0
+        changes:
+          type: object
+          additionalProperties: false
+          required:
+          - added
+          - changed
+          - cancelled
+          properties:
+            added:
+              type: array
+              uniqueItems: true
+              items:
+                type: string
+            changed:
+              type: array
+              uniqueItems: true
+              items:
+                type: string
+            cancelled:
+              type: array
+              uniqueItems: true
+              items:
+                type: string
+    AcceptedItem:
+      type: object
+      additionalProperties: false
+      required:
+      - key
+      - kind
+      - element
+      - action
+      - state
+      - sources
+      properties:
+        key:
+          type: string
+          pattern: ^R[0-9]+$
+        kind:
+          type: string
+          enum:
+          - requirement
+          - edit
+        element:
+          type: string
+          minLength: 1
+        action:
+          type: string
+          minLength: 1
+        state:
+          type: string
+          enum:
+          - active
+          - cancelled
+          - needs_clarification
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/Source'
+          minItems: 1
+    Confirmed:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AcceptedItem'
+          minItems: 0
+        clarifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/Question'
+          minItems: 0
+      required:
+      - items
+      - clarifications
+    Message:
+      type: object
+      additionalProperties: false
+      properties:
+        message_id:
+          type: string
+          pattern: ^M[0-9]+$
+        batch_id:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{1,80}$
+        author:
+          type: string
+          minLength: 1
+        text:
+          type: string
+          minLength: 1
+      required:
+      - message_id
+      - batch_id
+      - author
+      - text
+    Input:
+      type: object
+      additionalProperties: false
+      properties:
+        project_id:
+          type: string
+          pattern: ^P[0-9]+$
+        batch_id:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{1,80}$
+        base_version:
+          type: integer
+          minimum: 0
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/Message'
+          minItems: 1
+        confirmed:
+          $ref: '#/components/schemas/Confirmed'
+      required:
+      - project_id
+      - batch_id
+      - base_version
+      - messages
+      - confirmed
+    Proposal:
+      type: object
+      additionalProperties: false
+      properties:
+        project_id:
+          type: string
+          pattern: ^P[0-9]+$
+        batch_id:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{1,80}$
+        base_version:
+          type: integer
+          minimum: 0
+        draft:
+          $ref: '#/components/schemas/Draft'
+        proposals:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              key:
+                type: string
+                minLength: 1
+              proposal_id:
+                type: integer
+                minimum: 1
+            required:
+            - key
+            - proposal_id
+          minItems: 0
+      required:
+      - project_id
+      - batch_id
+      - base_version
+      - draft
+      - proposals
+    Approval:
+      type: object
+      additionalProperties: false
+      properties:
+        base_version:
+          type: integer
+          minimum: 0
+        proposal_ids:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+          minItems: 1
+          uniqueItems: true
+      required:
+      - base_version
+      - proposal_ids
+    Receipt:
+      type: object
+      additionalProperties: false
+      properties:
+        version:
+          type: integer
+          minimum: 1
+        key_map:
+          type: object
+          additionalProperties:
+            type: string
+            pattern: ^R[0-9]+$
+      required:
+      - version
+      - key_map
+    Error:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          minLength: 1
+        detail:
+          type: string
+          minLength: 1
+      required:
+      - code
+      - detail
