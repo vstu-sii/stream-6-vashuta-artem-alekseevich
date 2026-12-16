@@ -1,0 +1,42 @@
+@startuml
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+actor "Дизайнер" as User
+participant "FastAPI" as API
+database "SQLite" as DB
+participant "AI-сервис" as AI
+participant "Провайдер" as Model
+User -> API : POST analysis · проект, пачка, версия
+API -> DB : Проверить роль и ключ повтора
+alt Точный повтор
+  DB --> API : Сохранённый черновик
+  API --> User : 200 · без повторной генерации
+else Новый запрос
+  API -> DB : Прочитать историю и принятую версию
+  API -> API : Проверить снимок, лимиты и доступ
+  API -> AI : Полная короткая история + список
+  AI -> Model : P2 + JSON Schema
+  Model --> AI : Предложение
+  AI -> AI : Проверить JSON, ключи, события и цитаты
+  alt Ошибка или тайм-аут
+    AI --> API : Причина отказа
+    API --> User : Ошибка · принятая версия сохранена
+  else Валидный ответ
+    AI --> API : Сводка, пункты, вопросы, изменения
+    API -> DB : Сверить версию и записать черновик
+    API --> User : Показать различия и источники
+  end
+end
+opt Дизайнер выбирает изменения
+  User -> API : Подтвердить выбранные предложения
+  API -> DB : Транзакция · роль, повтор, версии
+  alt Конфликт
+    DB --> API : Откат
+    API --> User : 409 · обновить список
+  else Успех
+    DB --> API : Номер версии и постоянные ключи
+    API --> User : Подтверждённый результат
+  end
+end
+@enduml

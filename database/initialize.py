@@ -1,4 +1,5 @@
 """Initialize the local database, upgrading checklist versions created before audit fields."""
+
 import os
 import sqlite3
 from pathlib import Path
@@ -18,7 +19,31 @@ def initialize(db):
                     WHERE c.project_id = v.project_id AND c.number = v.number
                 ) WHERE v.number > 0
             """)
-    db.executescript(Path(__file__).with_name("schema.sql").read_text(encoding="utf-8"))
+    directory = Path(__file__).parent
+    schema = (directory / "schema.sql").read_text(encoding="utf-8")
+    # Rebuild CHECK constraints inside one transaction, preserving child references.
+    db.execute("PRAGMA foreign_keys = OFF")
+    try:
+        db.executescript("BEGIN IMMEDIATE;")
+        old = db.execute("SELECT sql FROM sqlite_master WHERE name='proposal'").fetchone()
+        statements = ""
+        if old and "needs_clarification" not in old[0]:
+            statements = (directory / "migrations/004_states.sql").read_text(encoding="utf-8")
+        statements += schema.split("BEGIN;", 1)[1].rsplit("COMMIT;", 1)[0]
+        # executescript would implicitly commit the existing transaction.
+        query = ""
+        for line in statements.splitlines(keepends=True):
+            query += line
+            if sqlite3.complete_statement(query):
+                db.execute(query)
+                query = ""
+        if query.strip() or db.execute("PRAGMA foreign_key_check").fetchone():
+            raise sqlite3.IntegrityError("incomplete migration or broken references")
+        db.commit()
+    finally:
+        if db.in_transaction:
+            db.rollback()
+        db.execute("PRAGMA foreign_keys = ON")
 
 
 if __name__ == "__main__":

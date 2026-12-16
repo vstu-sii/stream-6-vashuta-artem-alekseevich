@@ -65,4 +65,39 @@ project ||--o{ checklist_version
 checklist_version ||--|{ checklist_change
 approval |o--o| checklist_change
 revision ||--o| checklist_change : (edit_id, revision_version) references (edit_id, version)
+entity analysis {
+ * project_id : INTEGER <<PK,FK>>
+ * batch_id : TEXT <<PK>>
+ sequence_no : INTEGER
+ base_number : INTEGER
+ request_hash : TEXT
+ draft : JSON
+}
+entity batch_message {
+ * project_id : INTEGER <<PK,FK>>
+ * batch_id : TEXT <<PK,FK>>
+ * position : INTEGER <<PK>>
+ message_id : INTEGER <<FK>>
+ author : TEXT
+}
+entity analysis_item {
+ * project_id : INTEGER <<PK,FK>>
+ * batch_id : TEXT <<PK,FK>>
+ * item_key : TEXT <<PK>>
+ proposal_id : INTEGER <<FK,unique>>
+ event : TEXT
+}
+entity proposal_source {
+ * proposal_id : INTEGER <<PK,FK>>
+ * message_id : INTEGER <<PK,FK>>
+ * quote : TEXT <<PK>>
+ project_id : INTEGER <<FK>>
+}
+project ||--o{ analysis
+analysis ||--o{ batch_message
+message ||--o| batch_message
+analysis ||--o{ analysis_item
+proposal ||--o| analysis_item
+proposal ||--o{ proposal_source
+message ||--o{ proposal_source
 @enduml

@@ -351,3 +351,19 @@ python3 scripts/run_lab1_notebook.py
 
 Для следующего учебного прототипа выбран P1. Ограничения precision,
 уточнений и смыслового ревью ассистентом раскрыты в отчёте.
+
+## ЛР2 · AI Engineer
+
+- [AI-пайплайн и проверки](docs/ai-pipeline.md) · [решение по модели](docs/model-candidates.md#решение-для-лр2)
+- [Отчёт о выборе P2](docs/experiments/lab2.md) · [ноутбук](notebooks/lab2.ipynb)
+- [OpenAPI](api/openapi.yaml) · [ERD](database/erd.puml) · [хранение и миграция](docs/adr/001-project-storage.md)
+
+Проверки из корня репозитория, Python 3.12, без вызова модели.
+
+```bash
+python scripts/lab2_eval.py
+python database/check_versioning.py
+python database/check_lab2.py
+```
+
+Для проверки контракта с установленным openapi-spec-validator выполните `python -m openapi_spec_validator api/openapi.yaml`. Реализация HTTP в Compose пока демонстрационная.

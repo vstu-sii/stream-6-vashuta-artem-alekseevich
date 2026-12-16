@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS revision (
     edit_id INTEGER NOT NULL,
     version INTEGER NOT NULL CHECK (version >= 1),
     message_id INTEGER NOT NULL,
-    status TEXT NOT NULL CHECK (status IN ('active', 'cancelled')),
+    status TEXT NOT NULL CHECK (status IN ('active', 'cancelled', 'needs_clarification')),
     description TEXT NOT NULL,
     PRIMARY KEY (edit_id, version),
     FOREIGN KEY (project_id, edit_id) REFERENCES edit(project_id, id),
@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS proposal (
     edit_id INTEGER NOT NULL,
     message_id INTEGER NOT NULL,
     base_version INTEGER NOT NULL CHECK (base_version >= 0),
-    status TEXT NOT NULL CHECK (status IN ('active', 'cancelled')),
+    status TEXT NOT NULL CHECK (status IN ('active', 'changed', 'cancelled', 'needs_clarification')),
     description TEXT NOT NULL,
     FOREIGN KEY (project_id, edit_id) REFERENCES edit(project_id, id),
     FOREIGN KEY (project_id, message_id) REFERENCES message(project_id, id)
@@ -58,7 +58,8 @@ BEGIN
             (SELECT COALESCE(MAX(version), 0) FROM revision WHERE edit_id = p.edit_id)
     ) THEN RAISE(ABORT, 'stale proposal') END;
     INSERT INTO revision (project_id, edit_id, version, message_id, status, description)
-        SELECT project_id, edit_id, base_version + 1, message_id, status, description
+        SELECT project_id, edit_id, base_version + 1, message_id,
+               CASE status WHEN 'changed' THEN 'active' ELSE status END, description
         FROM proposal WHERE id = NEW.proposal_id;
 END;
 
@@ -110,5 +111,64 @@ BEGIN
         WHERE p.id=NEW.proposal_id AND c.project_id=p.project_id AND c.edit_id=p.edit_id
           AND c.revision_version=p.base_version+1 AND c.number>0
     ) THEN RAISE(ABORT, 'checklist batch required') END;
+END;
+CREATE UNIQUE INDEX IF NOT EXISTS proposal_project_id ON proposal(project_id,id);
+CREATE TABLE IF NOT EXISTS analysis (
+    project_id INTEGER NOT NULL REFERENCES project(id),
+    batch_id TEXT NOT NULL,
+    sequence_no INTEGER NOT NULL CHECK (sequence_no >= 0),
+    base_number INTEGER NOT NULL CHECK (base_number >= 0),
+    request_hash TEXT NOT NULL,
+    draft TEXT NOT NULL CHECK (json_valid(draft)),
+    PRIMARY KEY (project_id,batch_id),
+    UNIQUE (project_id,sequence_no)
+);
+CREATE TABLE IF NOT EXISTS batch_message (
+    project_id INTEGER NOT NULL,
+    batch_id TEXT NOT NULL,
+    position INTEGER NOT NULL CHECK (position >= 0),
+    message_id INTEGER NOT NULL,
+    author TEXT NOT NULL,
+    PRIMARY KEY (project_id,batch_id,position),
+    UNIQUE (project_id,message_id),
+    FOREIGN KEY (project_id,batch_id) REFERENCES analysis(project_id,batch_id),
+    FOREIGN KEY (project_id,message_id) REFERENCES message(project_id,id)
+);
+CREATE TABLE IF NOT EXISTS analysis_item (
+    project_id INTEGER NOT NULL,
+    batch_id TEXT NOT NULL,
+    item_key TEXT NOT NULL,
+    proposal_id INTEGER NOT NULL UNIQUE,
+    event TEXT NOT NULL CHECK (event IN ('added','changed','cancelled')),
+    PRIMARY KEY (project_id,batch_id,item_key),
+    FOREIGN KEY (project_id,batch_id) REFERENCES analysis(project_id,batch_id),
+    FOREIGN KEY (project_id,proposal_id) REFERENCES proposal(project_id,id)
+);
+CREATE TABLE IF NOT EXISTS proposal_source (
+    project_id INTEGER NOT NULL,
+    proposal_id INTEGER NOT NULL,
+    message_id INTEGER NOT NULL,
+    quote TEXT NOT NULL CHECK (length(trim(quote)) > 0),
+    PRIMARY KEY (proposal_id,message_id,quote),
+    FOREIGN KEY (project_id,proposal_id) REFERENCES proposal(project_id,id),
+    FOREIGN KEY (project_id,message_id) REFERENCES message(project_id,id)
+);
+CREATE TRIGGER IF NOT EXISTS check_quote BEFORE INSERT ON proposal_source
+WHEN NOT EXISTS (SELECT 1 FROM message WHERE project_id=NEW.project_id
+    AND id=NEW.message_id AND instr(body,NEW.quote)>0)
+BEGIN
+    SELECT RAISE(ABORT, 'invalid quote');
+END;
+CREATE TRIGGER IF NOT EXISTS check_analysis BEFORE INSERT ON checklist_change
+WHEN EXISTS (
+    SELECT 1 FROM analysis_item i JOIN analysis a USING(project_id,batch_id)
+    WHERE i.proposal_id=NEW.proposal_id AND
+      (a.base_number<>NEW.number-1 OR NOT EXISTS (
+        SELECT 1 FROM proposal_source s JOIN proposal p ON p.id=s.proposal_id
+        WHERE s.proposal_id=i.proposal_id AND s.message_id=p.message_id
+      ))
+)
+BEGIN
+    SELECT RAISE(ABORT, 'stale analysis or missing source');
 END;
 COMMIT;
