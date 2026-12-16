@@ -11,6 +11,10 @@ DATA = Path(__file__).with_name("examples.jsonl")
 UC_IDS = {"UC-02", "UC-03", "UC-04"}
 
 
+def accepted_state(state):
+    return "active" if state == "changed" else state
+
+
 def check(path=DATA, final=False):
     errors, pending, cases = [], [], []
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
@@ -83,7 +87,7 @@ def check(path=DATA, final=False):
                 require(set(changes["added"]) == current.keys() - previous.keys(), "wrong added delta")
                 expected_cancel = {k for k in previous.keys() & current.keys() if previous[k]["state"] != "cancelled" and current[k]["state"] == "cancelled"}
                 require(set(changes["cancelled"]) == expected_cancel, "wrong cancelled delta")
-                expected_change = {k for k in previous.keys() & current.keys() if (previous[k]["action"], previous[k]["state"]) != (current[k]["action"], current[k]["state"]) and k not in expected_cancel}
+                expected_change = {k for k in previous.keys() & current.keys() if (previous[k]["action"], accepted_state(previous[k]["state"])) != (current[k]["action"], current[k]["state"]) and k not in expected_cancel}
                 require(set(changes["changed"]) == expected_change, "wrong changed delta")
             previous = current
     count = len(cases)
@@ -98,16 +102,29 @@ def check(path=DATA, final=False):
     uc_counts = Counter(ref for c in cases for ref in c.get("uc_refs", []))
     if set(uc_counts) != UC_IDS:
         errors.append("Missing coverage of UC-02, UC-03 or UC-04")
+    split_coverage = {
+        split: sorted({ref for c in cases if c.get("split") == split for ref in c.get("uc_refs", [])})
+        for split in ("dev", "test")
+    }
+    for split, refs in split_coverage.items():
+        if set(refs) != UC_IDS:
+            errors.append(f"Missing UC coverage in {split}")
+    lab1_dev = {"GD-001", "GD-003", "GD-004", "GD-006", "GD-011", "GD-012"}
+    if not lab1_dev <= {c["id"] for c in cases if c.get("split") == "dev"}:
+        errors.append("Lab1 diagnostic cases must stay in dev")
     if final and pending:
         errors.append("Unreviewed references or missing UC links")
     return {
         "cases": count,
         "versions": sum(len(c["expected_versions"]) for c in cases),
+        "three_batch_cases": sum(len(c["expected_versions"]) >= 3 for c in cases),
         "multi_batch_cases": multi,
         "edge_cases": edge,
         "case_types": dict(Counter(c["case_type"] for c in cases)),
         "splits": dict(Counter(c["split"] for c in cases)),
         "uc_coverage": dict(sorted(uc_counts.items())),
+        "uc_by_split": split_coverage,
+        "source_types": dict(Counter(c["source_type"] for c in cases)),
         "missing_uc": [c["id"] for c in cases if not c.get("uc_refs")],
         "pending_review_or_uc": pending,
         "errors": errors,
